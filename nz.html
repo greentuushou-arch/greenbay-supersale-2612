@@ -72,7 +72,7 @@ svg.ico{display:block}
 .fv{position:relative;text-align:center;padding:26px 0 0;background:linear-gradient(#fff3d6 0%,var(--paper) 46%)}
 .sunball{position:absolute;left:50%;top:-140px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,90,.55),rgba(255,210,90,0) 68%);pointer-events:none}
 .fv-kick{position:relative;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:min(4.6vw,20px);color:var(--leaf);letter-spacing:.12em}
-.fv-kick svg{width:26px;height:26px}
+.fv-kick img{width:30px;height:auto}
 .fv-title{position:relative;font-family:var(--hd);font-weight:900;color:var(--red);font-size:min(15.6vw,96px);line-height:1.08;letter-spacing:.02em;margin-top:6px}
 .fv-title span{display:block}
 .fv-sale{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 16px 0;background:var(--red);color:#fff;border-radius:16px;padding:10px 12px;font-family:var(--hd);font-weight:900;font-size:min(7.2vw,40px);line-height:1.1;letter-spacing:.06em}
@@ -90,6 +90,9 @@ svg.ico{display:block}
 .arch .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .fl{position:absolute;pointer-events:none;animation:bob 5s ease-in-out infinite}
 .fl svg{width:100%;height:100%;overflow:visible}
+.fl img{width:100%;height:auto}
+.fl.bz{animation:buzz 6s ease-in-out infinite}
+@keyframes buzz{0%,100%{transform:translate(0,0) rotate(-4deg)}30%{transform:translate(-10px,-8px) rotate(3deg)}60%{transform:translate(6px,-14px) rotate(-2deg)}}
 @keyframes bob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .bee{position:absolute;width:38px;height:30px;pointer-events:none;z-index:3}
 .bee svg{width:100%;height:100%}
@@ -118,8 +121,9 @@ svg.ico{display:block}
 .entry .sm{font-size:14px;color:var(--sub);margin-top:12px;text-align:center}
 
 /* お得の帯 */
-.deal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:16px 16px 0;background:var(--ink);color:#fff;border-radius:18px;padding:12px 14px;transition:transform .2s}
+.deal{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:16px 16px 0;background:var(--ink);color:#fff;border-radius:18px;padding:12px 14px;transition:transform .2s}
 .deal:hover{transform:translateY(-2px)}
+.deal .dp{position:absolute;right:10px;top:-26px;width:min(13vw,62px);pointer-events:none;animation:bob 5s ease-in-out infinite}
 .deal .l{font-weight:900;font-size:min(5vw,22px);line-height:1.35}
 .deal .r{display:inline-flex;align-items:center;gap:4px;color:var(--sun)}
 .deal .r small{font-weight:900;font-size:min(5vw,22px);color:#fff}
@@ -209,11 +213,11 @@ svg.ico{display:block}
 .branch{position:relative;margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px}
 .dy{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;border-radius:16px;transition:background .2s}
 .dy:hover{background:var(--sand)}
-.dy .fw{width:100%;max-width:120px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
-.dy .fw svg{width:100%;height:100%;overflow:visible;transition:transform .4s}
-.dy.soon .fw svg{width:56%;height:56%}
-.dy.end .fw svg{opacity:.45;width:78%;height:78%}
-.dy.live .fw svg{animation:breathe 2.4s ease-in-out infinite}
+.dy .fw{width:100%;max-width:84px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.dy .fw svg,.dy .fw img{width:100%;height:100%;overflow:visible;transition:transform .4s;object-fit:contain}
+.dy.soon .fw svg{width:50%;height:50%}
+.dy.end .fw img{opacity:.45;width:72%;height:72%;filter:grayscale(.3)}
+.dy.live .fw img{animation:breathe 2.4s ease-in-out infinite}
 .dy .d{font-family:var(--en);font-weight:600;font-size:min(6.4vw,28px);line-height:1;margin-top:2px}
 .dy .d small{font-size:.62em}
 .dy .wk{font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
@@ -258,6 +262,7 @@ svg.ico{display:block}
 .fc .badge{position:absolute;right:14px;top:-12px;background:var(--sun);color:var(--ink);font-weight:700;font-size:14px;border-radius:999px;padding:2px 12px}
 
 /* ⑤ 定期 */
+.teiki .jar{display:block;width:84px;margin:0 auto 4px}
 .teiki{background:var(--leaf);color:#fff;overflow:hidden}
 .teiki .kk{color:var(--sun)}
 .teiki .kk:before,.teiki .kk:after{filter:brightness(2.6)}
@@ -342,13 +347,13 @@ svg.ico{display:block}
 
 <!-- PC 両脇: ポフツカワの枝 -->
 <div class="side l" aria-hidden="false">
-  <span class="fl" style="left:8%;top:6%;width:180px;height:180px"><svg><use href="#cluster"/></svg></span>
-  <span class="fl" style="right:-30px;bottom:8%;animation-delay:-2s"><svg><use href="#cluster"/></svg></span>
-  <div class="tag"><p>真夏の<br>クリスマス</p><small>ニュージーランドの<br>クリスマスの花ポフツカワ</small><a class="g" href="#menu">12月の企画を見る</a></div>
+  <span class="fl" style="left:12%;top:5%;width:130px;height:auto"><img src="img/il/branch.png" alt="" loading="lazy"></span>
+  <span class="fl" style="right:8%;bottom:7%;width:150px;height:auto;animation-delay:-2s"><img src="img/il/honeycomb.png" alt="" loading="lazy"></span>
+  <div class="tag"><p>真夏の<br>クリスマス</p><small>ニュージーランドは<br>マヌカの花が咲く夏</small><a class="g" href="#menu">12月の企画を見る</a></div>
 </div>
 <div class="side r">
-  <span class="fl" style="right:6%;top:10%;animation-delay:-1s"><svg><use href="#cluster"/></svg></span>
-  <span class="fl" style="left:-20px;bottom:6%;width:200px;height:200px;animation-delay:-3s"><svg><use href="#cluster"/></svg></span>
+  <span class="fl" style="right:12%;top:7%;width:130px;height:auto;animation-delay:-1s"><img src="img/il/flower.png" alt="" loading="lazy"></span>
+  <span class="fl bz" style="left:10%;bottom:9%;width:120px;height:auto"><img src="img/il/bee.png" alt="" loading="lazy"></span>
   <div class="tag"><p>ポイント<br>10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">毎日かわるクーポン<br>最大<b>3,000</b>円OFF</a></div>
 </div>
 
@@ -363,7 +368,7 @@ svg.ico{display:block}
   <!-- FV -->
   <section class="fv">
     <div class="sunball" aria-hidden="true"></div>
-    <p class="fv-kick"><svg class="ico" ><use href="#flower" width="100%" height="100%"/></svg>ニュージーランドはいま夏<svg class="ico" ><use href="#flower" width="100%" height="100%"/></svg></p>
+    <p class="fv-kick"><img src="img/il/flower2.png" alt="" loading="lazy">ニュージーランドはいま夏<img src="img/il/flower2.png" alt="" loading="lazy"></p>
     <h1 class="fv-title"><span>真夏の</span><span>クリスマス</span></h1>
     <p class="fv-sale"><span><small>Rakuten</small> スーパーSALE</span></p>
     <p class="fv-date">12.4<i>金</i>20:00<span class="ar"></span>12.11<i>金</i>1:59</p>
@@ -371,8 +376,9 @@ svg.ico{display:block}
 
     <div class="arch">
       <div class="ph"><img src="img/leaves.jpg" alt="グリーンベイのマヌカハニー"></div>
-      <span class="fl" style="left:-12%;top:-8%;width:38%;aspect-ratio:1/1"><svg><use href="#cluster"/></svg></span>
-      <span class="fl" style="right:-12%;bottom:-6%;width:34%;aspect-ratio:1/1;animation-delay:-2.5s"><svg><use href="#cluster"/></svg></span>
+      <span class="fl" style="left:-9%;top:-6%;width:27%"><img src="img/il/branch.png" alt="" loading="lazy"></span>
+      <span class="fl bz" style="right:-5%;top:10%;width:22%"><img src="img/il/bee.png" alt="" loading="lazy"></span>
+      <span class="fl" style="right:-9%;bottom:-5%;width:30%;animation-delay:-2.5s"><img src="img/il/honeycomb.png" alt="" loading="lazy"></span>
     </div>
     <div class="jars">
       <a href="#daily"><img src="img/pm08.jpg" alt="マヌカハニー UMF8+"><span>UMF8+</span></a>
@@ -380,7 +386,7 @@ svg.ico{display:block}
       <a href="#daily"><img src="img/gb15.jpg" alt="プレミアムマヌカハニー UMF15+"><span>UMF15+</span></a>
       <a href="#daily"><img src="img/gb20.jpg" alt="プレミアムマヌカハニー UMF20+"><span>UMF20+</span></a>
     </div>
-    <a class="deal" href="#daily"><span class="l">毎日かわるクーポンで</span><span class="r"><small>最大</small><span class="off" data-maxoff></span></span></a>
+    <a class="deal" href="#daily"><img class="dp" src="img/il/dipper.png" alt=""><span class="l">毎日かわるクーポンで</span><span class="r"><small>最大</small><span class="off" data-maxoff></span></span></a>
   </section>
 
   <!-- ① エントリー -->
@@ -472,9 +478,10 @@ svg.ico{display:block}
   <!-- ⑤ 定期 -->
   <section class="sec teiki" id="teiki">
     <div class="inner">
+      <img class="jar rv" src="img/il/jar.png" alt="" loading="lazy">
       <span class="kk rv">企画 5</span>
       <h2 class="h2 rv">定期購入<br><em>はじめませんか</em></h2>
-      <p class="lead rv">毎日のひとさじを切らさずに。スーパーSALE中にはじめる方へ特典をご用意しました。</p>
+      <p class="lead rv">毎日のひとさじを切らさずに。<span class=" nw\>スーパーSALE</span>中にはじめる方へ特典をご用意しました。</p>
       <div class="tb rv">
         <div><span class="ic">00<small>%</small></span><p>毎回<br>おトクな価格</p></div>
         <div><span class="ic">0<small>円</small></span><p>送料<br>【仮】</p></div>
@@ -581,7 +588,7 @@ svg.ico{display:block}
   }
   var defs = '<symbol id="flower" viewBox="-50 -50 100 100"><circle r="30" fill="#cf1f36" opacity=".10"/>' + flowerPath(34, 14, 28, .09, 1.2, .9, "#a3122a") + flowerPath(64, 26, 46, 0, 1.5, 1, "#e0263c") + '<circle r="5" fill="#7d0d1c"/></symbol>' +
     '<symbol id="flowerBig" viewBox="-50 -50 100 100">' + flowerPath(90, 36, 49, 0, 1.3, 1) + flowerPath(60, 30, 42, .05, 1.2, 1) + '</symbol>' +
-    '<symbol id="bud" viewBox="-50 -50 100 100"><path d="M0 46V8" stroke="#3c5a2e" stroke-width="4"/><ellipse cy="-4" rx="18" ry="24" fill="#5d7f43"/><path d="M-10-20q10-14 20 0" stroke="#cf1f36" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 18 L-14 2M0 18 L14 2" stroke="#3c5a2e" stroke-width="3"/></symbol>' +
+    '<symbol id="bud" viewBox="-50 -50 100 100"><path d="M0 46V8" stroke="#3c5a2e" stroke-width="4"/><ellipse cy="-4" rx="18" ry="24" fill="#5d7f43"/><path d="M-10-20q10-14 20 0" stroke="#f3a8be" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 18 L-14 2M0 18 L14 2" stroke="#3c5a2e" stroke-width="3"/></symbol>' +
     '<symbol id="leaf" viewBox="0 0 60 24"><path d="M2 12q28-20 56 0Q30 32 2 12z" fill="#5a7a50"/><path d="M2 12q28 20 56 0z" fill="#46663e"/><path d="M6 12h48" stroke="#dfe8d6" stroke-width=".8" opacity=".7"/></symbol>' +
     '<symbol id="cluster" viewBox="-60 -60 120 120"><use href="#leaf" x="-60" y="10" width="60" height="24" transform="rotate(-20)"/><use href="#leaf" x="0" y="-30" width="60" height="24" transform="rotate(25)"/><use href="#leaf" x="-30" y="26" width="56" height="22" transform="rotate(70)"/>' +
       '<use href="#flower" x="-50" y="-50" width="78" height="78"/><use href="#flower" x="-14" y="-20" width="64" height="64"/><use href="#flower" x="-46" y="0" width="52" height="52"/></symbol>' +
@@ -615,7 +622,7 @@ svg.ico{display:block}
       var s = st(d, t), lab = s === "live" ? "本日" : (s === "soon" ? "つぼみ" : "終了");
       var pic = s === "soon" ? "#bud" : "#flower";
       return '<button type="button" class="dy ' + s + (i === sel ? " on" : "") + '" data-i="' + i + '">' +
-        '<span class="fw"><svg ><use href="' + pic + '" width="100%" height="100%"/></svg></span>' +
+        '<span class="fw">' + (s === "soon" ? '<svg><use href="#bud" width="100%" height="100%"/></svg>' : '<img src="img/il/' + (s === "live" ? "flower2" : "flower") + '.png" alt="">') + '</span>' +
         '<span class="d">' + d.d.replace("12/", "<small>12/</small>") + '</span><span class="wk">(' + d.wk + ')</span>' +
         '<span class="st">' + lab + '</span></button>';
     }).join("");
@@ -690,7 +697,9 @@ svg.ico{display:block}
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, {threshold:.15}) : null;
-  var all = /[?&]shot/.test(location.search); // 確認用: ?shot で最初から全部表示
+  var all = /[?&]shot/.test(location.search); // 確認用: ?shot で最初から全部表示、?shot=id でその位置へ
+  var go = location.search.match(/shot=(\w+)/);
+  if (go && document.getElementById(go[1])) setTimeout(function(){ document.getElementById(go[1]).scrollIntoView({behavior:"instant"}); }, 300);
   $$(".rv").forEach(function(el){ io && !all ? io.observe(el) : el.classList.add("in"); });
   if ("IntersectionObserver" in window) {
     var played = false;
