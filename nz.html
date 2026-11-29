@@ -335,6 +335,12 @@ svg.ico{display:block}
   .side .tag a{display:block;margin-top:12px;background:#fff;color:var(--red);border-radius:14px;font-weight:700;font-size:16px;padding:10px 0;box-shadow:0 4px 0 var(--red-d)}
   .side .tag a.dl{color:#fff;background:var(--ink);box-shadow:none;line-height:1.4;padding:10px 0}
   .side .tag a.dl b{font-family:var(--en);font-size:30px;color:var(--sun);margin:0 2px}
+  .side .ss-logo{background:#fff;border-radius:18px;padding:16px 14px;box-shadow:0 8px 20px rgba(80,0,10,.3)}
+  .side .ss-logo img{width:100%;height:auto}
+  .side .ss-alt{display:none;font-weight:900;font-size:30px;line-height:1.15;color:var(--red);white-space:nowrap}
+  .side .ss-alt small{display:block;font-family:var(--en);font-weight:600;font-size:18px;color:var(--ink)}
+  .side .tag p.ss-date{margin-top:12px;font-family:var(--en);font-weight:600;font-size:20px;line-height:1.5;color:#fff}
+  .side .tag p.ss-date small{display:inline;margin:0;font-family:var(--jp);font-size:14px}
   .side .tag a.g{color:#fff;background:var(--leaf);box-shadow:0 4px 0 var(--leaf-d)}
   .fab{display:none}
 }
@@ -363,9 +369,17 @@ svg.ico{display:block}
 <!-- 共通の絵(ポフツカワの花・つぼみ・葉・ミツバチ)はJSで作る -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
-<!-- PC 両脇: ポフツカワの枝 -->
-<div class="side l" aria-hidden="false">
-  <div class="tag"><p>真夏のクリスマス</p><small>マヌカの花が咲く夏</small><a class="g" href="#menu">12月の企画を見る</a></div>
+<!-- PC 両脇(左=スーパーSALEの公式ロゴ / 右=エントリー) -->
+<div class="side l">
+  <div class="tag">
+    <div class="ss-logo">
+      <!-- 公式ロゴ画像を img/ss-logo.png に置くと表示。無いあいだは文字で代わりに表示 -->
+      <img src="img/ss-logo.png" alt="楽天スーパーSALE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="ss-alt"><small>Rakuten</small>スーパーSALE</span>
+    </div>
+    <p class="ss-date">12.4<small>(金)</small> 20:00〜<br>12.11<small>(金)</small> 1:59</p>
+    <a class="g" href="#menu">12月の企画を見る</a>
+  </div>
 </div>
 <div class="side r">
   <div class="tag"><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">毎日かわるクーポン<br>最大<b>3,000</b>円OFF</a></div>
