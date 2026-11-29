@@ -35,7 +35,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg.ico{display:block}
-.page{max-width:var(--w);margin:0 auto;background:var(--paper);overflow:hidden;position:relative;box-shadow:0 10px 60px rgba(80,0,10,.35)}
+.page{max-width:var(--w);margin:0 auto;background:var(--paper);overflow:hidden;position:relative;z-index:1;box-shadow:0 10px 60px rgba(80,0,10,.35)}
 .inner{padding:0 16px}
 .nw{white-space:nowrap}
 .draft{background:var(--sun);color:var(--ink);font-size:14px;text-align:center;padding:5px 10px;font-weight:700}
@@ -70,6 +70,14 @@ svg.ico{display:block}
 
 /* ---- FV ---- */
 .fv{position:relative;text-align:center;padding:26px 0 0;background:linear-gradient(#fff3d6 0%,var(--paper) 46%)}
+/* 雪とキラキラ(FVとPCの両脇) */
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i,.sky i{position:absolute;top:-16px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.9;animation:fall var(--t) linear infinite;animation-delay:var(--d)}
+.snow i{box-shadow:0 0 4px rgba(170,120,60,.55)}
+.snow i.k,.sky i.k{border-radius:0;background:var(--c,#fff);box-shadow:none;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:fall var(--t) linear infinite,twinkle 1.6s ease-in-out infinite;animation-delay:var(--d),var(--d)}
+@keyframes fall{to{transform:translate3d(var(--dx),var(--h),0) rotate(200deg)}}
+@keyframes twinkle{50%{opacity:.25}}
 .sunball{position:absolute;left:50%;top:-140px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,90,.55),rgba(255,210,90,0) 68%);pointer-events:none}
 .fv-kick{position:relative;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:min(4.6vw,20px);color:var(--leaf);letter-spacing:.12em}
 .fv-kick img{width:30px;height:auto}
@@ -218,7 +226,7 @@ svg.ico{display:block}
 .steps div b{display:block;font-family:var(--en);color:var(--leaf);font-size:24px;line-height:1}
 .steps i{width:0;height:0;border:7px solid transparent;border-left:9px solid var(--leaf);border-right:0}
 
-/* ③ 日替わり = 毎日1輪ずつ咲く */
+/* ③ 日替わりクーポン */
 .daily{background:var(--paper)}
 .branch{position:relative;margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px}
 .dy{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;border-radius:16px;transition:background .2s}
@@ -318,7 +326,7 @@ svg.ico{display:block}
 /* PC: 両脇はポフツカワの枝(メニューは置かない) */
 .side{display:none}
 @media (min-width:1180px){
-  .side{display:block;position:fixed;top:0;bottom:0;width:calc(50% - 350px);pointer-events:none;z-index:0;overflow:hidden}
+  .side{display:block;position:fixed;top:0;bottom:0;width:calc(50% - 350px);pointer-events:none;z-index:2;overflow:hidden}
   .side.l{left:0}.side.r{right:0}
   .side .fl{width:150px;height:150px}
   .side .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:220px;text-align:center;color:#fff;pointer-events:auto}
@@ -363,6 +371,7 @@ svg.ico{display:block}
   <div class="tag"><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">毎日かわるクーポン<br>最大<b>3,000</b>円OFF</a></div>
 </div>
 
+<div class="sky" data-snow="1200" aria-hidden="true"></div>
 <div class="page" id="top">
   <div class="draft">確認用 NZ案（日程・クーポン・企画の内容は仮）</div>
 
@@ -374,6 +383,7 @@ svg.ico{display:block}
   <!-- FV -->
   <section class="fv">
     <div class="sunball" aria-hidden="true"></div>
+    <div class="snow" data-snow="1100" aria-hidden="true"></div>
     <p class="fv-kick"><img src="img/il/flower2.png" alt="" loading="lazy">ニュージーランドはいま夏<img src="img/il/flower2.png" alt="" loading="lazy"></p>
     <h1 class="fv-title"><span>真夏の</span><span>クリスマス</span></h1>
     <p class="fv-sale"><span><small>Rakuten</small> スーパーSALE</span></p>
@@ -442,8 +452,8 @@ svg.ico{display:block}
   <!-- ③ 日替わり -->
   <section class="sec daily" id="daily">
     <div class="inner">
-      <h2 class="h2 rv">毎日1輪ずつ咲く<br><em>日替わりクーポン</em></h2>
-      <p class="lead rv">今日咲いている花が今日のクーポン。つぼみを押すと先の日も見られます。</p>
+      <h2 class="h2 rv"><em>日替わりクーポン</em></h2>
+      <p class="lead rv">今日使えるクーポンをチェック</p>
       <div class="branch" data-days></div>
       <div class="dinfo" data-dinfo></div>
     </div>
@@ -620,7 +630,7 @@ svg.ico{display:block}
   function renderDays(){
     var t = now();
     $("[data-days]").innerHTML = DAYS.map(function(d, i){
-      var s = st(d, t), lab = s === "live" ? "本日" : (s === "soon" ? "つぼみ" : "終了");
+      var s = st(d, t), lab = s === "live" ? "本日" : (s === "soon" ? "これから" : "終了");
       var pic = s === "soon" ? "#bud" : "#flower";
       return '<button type="button" class="dy ' + s + (i === sel ? " on" : "") + '" data-i="' + i + '">' +
         '<span class="fw">' + '<img src="img/il/' + (s === "live" ? "honeycomb" : "flower2") + '.png" alt="">' + '</span>' +
@@ -634,7 +644,7 @@ svg.ico{display:block}
   function hm(s){ return s.slice(11).replace(/^0/, ""); }
   function renderInfo(){
     var d = DAYS[sel], s = st(d, now());
-    var head = s === "live" ? "本日のクーポン" : (s === "soon" ? "この日に咲くクーポン" : "終了したクーポン");
+    var head = s === "live" ? "本日のクーポン" : (s === "soon" ? "この日のクーポン" : "終了したクーポン");
     var html = '<div class="top"><p class="hdl">' + head + '</p><p class="t">' + d.ttl + '</p>' +
       '<p class="when">' + d.d + '<small>(' + d.wk + ')</small> ' + hm(d.from) + '〜' + hm(d.to) + '</p>' +
       (s === "live" ? '<p class="cdx" data-dcd></p>' : "") + '</div><div class="tks">';
@@ -715,6 +725,16 @@ svg.ico{display:block}
   // 期間中の最大割引額
   var maxOff = Math.max.apply(null, DAYS.map(function(d){ return Math.max.apply(null, d.cp.map(function(c){ return c.off; })); }));
   $("[data-maxoff]").innerHTML = offYen(maxOff);
+
+  // 雪とキラキラ(白い雪＋金と白の星)
+  $$("[data-snow]").forEach(function(box){
+    var h = +box.getAttribute("data-snow"), wide = box.classList.contains("sky"), n = wide ? 70 : 38, html = "";
+    for (var i = 0; i < n; i++) {
+      var star = i % 4 === 0, sz = star ? 8 + Math.random() * 8 : 3 + Math.random() * 5;
+      html += '<i class="' + (star ? "k" : "") + '" style="--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + sz.toFixed(1) + 'px;--dx:' + (Math.random() * 60 - 30).toFixed(0) + 'px;--h:' + h + 'px;--t:' + (9 + Math.random() * 9).toFixed(1) + 's;--d:-' + (Math.random() * 18).toFixed(1) + 's' + (star ? ';--c:' + (i % 8 === 0 ? "#ffd25a" : "#fff") : "") + '"></i>';
+    }
+    box.innerHTML = html;
+  });
 
   renderDays(); renderInfo(); tick();
   setInterval(tick, 1000);
