@@ -7,7 +7,7 @@
 <title>真夏のクリスマス 楽天スーパーSALE｜マヌカハニー専門 グリーンベイ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --sand:#fbf1df;
@@ -25,7 +25,7 @@
   --w:700px;
   --en:"Jost",sans-serif;
   --jp:"Noto Sans JP",sans-serif;
-  --hd:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+  --hd:"Noto Sans JP",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -86,7 +86,7 @@ svg.ico{display:block}
 
 /* アーチ写真＋ポフツカワ */
 .arch{position:relative;margin:22px auto 0;width:min(84%,520px)}
-.arch .ph{position:relative;border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:4/4.2;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--sand2)}
+.arch .ph{position:relative;border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:4/3.6;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--sand2)}
 .arch .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .fl{position:absolute;pointer-events:none;animation:bob 5s ease-in-out infinite}
 .fl svg{width:100%;height:100%;overflow:visible}
@@ -105,7 +105,7 @@ svg.ico{display:block}
 .jars span{display:block;margin-top:6px;font-family:var(--en);font-weight:700;font-size:min(4.2vw,20px);line-height:1;color:var(--red)}
 
 /* エントリー: ポフツカワの花のバッジ */
-.entry{position:relative;padding:34px 16px 46px;scroll-margin-top:10px}
+.entry{position:relative;padding:24px 16px 40px;scroll-margin-top:10px}
 .bloom{position:relative;width:min(88vw,400px);aspect-ratio:1/1;margin:0 auto}
 .bloom>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
@@ -116,6 +116,28 @@ svg.ico{display:block}
 .entry .when{font-weight:700;font-size:16px;color:var(--sub);margin-top:4px;text-align:center}
 .entry .btn{max-width:460px;margin:12px auto 0;font-size:min(6.4vw,28px);padding:16px 12px}
 .entry .sm{font-size:14px;color:var(--sub);margin-top:12px;text-align:center}
+
+/* お得の帯 */
+.deal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:16px 16px 0;background:var(--ink);color:#fff;border-radius:18px;padding:12px 14px;transition:transform .2s}
+.deal:hover{transform:translateY(-2px)}
+.deal .l{font-weight:900;font-size:min(5vw,22px);line-height:1.35}
+.deal .r{display:inline-flex;align-items:center;gap:4px;color:var(--sun)}
+.deal .r small{font-weight:900;font-size:min(5vw,22px);color:#fff}
+.deal .off{font-size:min(15vw,78px)}
+/* エントリーの赤いカード */
+.ecard{background:var(--red);color:#fff;border-radius:26px;padding:20px 16px 18px;text-align:center;box-shadow:0 12px 26px rgba(155,16,35,.3)}
+.ecard .k{font-weight:900;font-size:min(7vw,34px);line-height:1.3}
+.ecard .k b{color:var(--sun)}
+.ecard .pt{color:var(--sun);font-size:min(26vw,160px);margin-top:4px}
+.ecard .pt .w{color:#fff}
+.ecard .when{font-weight:700;font-size:16px;color:#ffe3e3;margin-top:6px}
+.ecard .btn{max-width:460px;margin:12px auto 0;font-size:min(6.4vw,28px);padding:16px 12px}
+.ecard .sm{font-size:14px;color:#ffe3e3;margin-top:10px}
+/* クーポン後の価格 */
+.tk .pr{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.5;font-weight:700;font-size:16px;color:var(--sub)}
+.tk .pr s{text-decoration-thickness:1.5px}
+.tk .pr .ar{display:none;width:0;height:0;border:6px solid transparent;border-left:9px solid var(--red);border-right:0}
+.tk .pr b{font-family:var(--en);font-weight:600;font-size:34px;color:var(--red);margin-left:4px;line-height:1}
 
 /* ---- 掲示板メニュー ---- */
 .menu{position:relative;padding:0 14px 50px;scroll-margin-top:0}
@@ -249,7 +271,7 @@ svg.ico{display:block}
 .season{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;background:rgba(0,0,0,.16);border-radius:18px;padding:12px 8px}
 .season div{position:relative;font-weight:700;font-size:min(4vw,17px);line-height:1.4}
 .season div+div:before{content:"";position:absolute;left:-6px;top:28px;border:6px solid transparent;border-left:8px solid var(--sun);border-right:0}
-.season img{width:56px;margin:0 auto 6px;border-radius:50%;aspect-ratio:1/1;box-shadow:0 0 0 2px var(--sun)}
+.season img{width:52px;margin:0 auto 4px;border-radius:50%;aspect-ratio:1/1;box-shadow:0 0 0 2px var(--sun)}
 .teiki .btn{margin-top:16px}
 
 /* こだわり */
@@ -347,11 +369,8 @@ svg.ico{display:block}
 
     <div class="arch">
       <div class="ph"><img src="img/leaves.jpg" alt="グリーンベイのマヌカハニー"></div>
-      <span class="fl" style="left:-14%;top:-6%;width:46%;aspect-ratio:1/1"><svg><use href="#cluster"/></svg></span>
-      <span class="fl" style="right:-14%;top:36%;width:40%;aspect-ratio:1/1;animation-delay:-2.5s"><svg><use href="#cluster"/></svg></span>
-      <span class="fl" style="left:-8%;bottom:-6%;width:30%;aspect-ratio:1/1;animation-delay:-1.2s"><svg><use href="#cluster"/></svg></span>
-      <span class="bee b1"><svg viewBox="0 0 40 32"><use href="#bee"/></svg></span>
-      <span class="bee b2"><svg viewBox="0 0 40 32"><use href="#bee"/></svg></span>
+      <span class="fl" style="left:-12%;top:-8%;width:38%;aspect-ratio:1/1"><svg><use href="#cluster"/></svg></span>
+      <span class="fl" style="right:-12%;bottom:-6%;width:34%;aspect-ratio:1/1;animation-delay:-2.5s"><svg><use href="#cluster"/></svg></span>
     </div>
     <div class="jars">
       <a href="#daily"><img src="img/pm08.jpg" alt="マヌカハニー UMF8+"><span>UMF8+</span></a>
@@ -359,32 +378,28 @@ svg.ico{display:block}
       <a href="#daily"><img src="img/gb15.jpg" alt="プレミアムマヌカハニー UMF15+"><span>UMF15+</span></a>
       <a href="#daily"><img src="img/gb20.jpg" alt="プレミアムマヌカハニー UMF20+"><span>UMF20+</span></a>
     </div>
+    <a class="deal" href="#daily"><span class="l">毎日かわるクーポンで</span><span class="r"><small>最大</small><span class="off" data-maxoff></span></span></a>
   </section>
 
   <!-- ① エントリー -->
   <section class="entry" id="entry">
-    <div class="bloom">
-      <svg ><use href="#flowerBig" width="100%" height="100%"/></svg>
-      <div class="core">
-        <p>エントリーで全品</p>
-        <span class="pt"><span class="w">ポイント</span><b>10</b><span class="x">倍</span></span>
-      </div>
+    <div class="ecard">
+      <p class="k">エントリーで<b>全品</b></p>
+      <span class="pt"><span class="w">ポイント</span><b>10</b><span class="x">倍</span></span>
+      <p class="when">12/4(金)20:00〜12/11(金)1:59</p>
+      <a class="btn sn" href="#" data-entry>エントリーする</a>
+      <p class="sm">※お買い物の前にエントリーしてください</p>
     </div>
-    <p class="when">12/4(金)20:00〜12/11(金)1:59</p>
-    <a class="btn" href="#" data-entry>エントリーする</a>
-    <p class="sm">※お買い物の前にエントリーしてください</p>
   </section>
 
   <!-- 掲示板メニュー -->
   <section class="menu" id="menu" aria-labelledby="boardTitle">
     <div class="board">
-      <span class="cn a" aria-hidden="true"><svg ><use href="#flower" width="100%" height="100%"/></svg></span>
-      <span class="cn b" aria-hidden="true"><svg ><use href="#flower" width="100%" height="100%"/></svg></span>
       <div class="board-top">
         <h2 class="board-ttl" id="boardTitle"><em>12月限定</em>のオトクな企画!</h2>
         <span class="lamp" data-lamp>まもなく開始</span>
       </div>
-      <p class="board-note">気になる企画を押すと、その場所へ移動します</p>
+      <p class="board-note">押すとその企画へ移動します</p>
       <ol class="rows" data-rows></ol>
     </div>
   </section>
@@ -399,7 +414,6 @@ svg.ico{display:block}
         <span class="pl">+</span>
         <div class="gift"><div class="drops" aria-hidden="true"><i></i><i></i><i></i></div><p>マヌカ<br>キャンディー</p></div>
       </div>
-      <p class="big3 rv">商品を<b>3</b>点以上ご購入で<br>キャンディーをおつけします</p>
       <div class="steps rv">
         <div><b>1</b>商品を<br>カートへ</div><i></i>
         <div><b>2</b>3点以上で<br>ご購入</div><i></i>
@@ -418,7 +432,7 @@ svg.ico{display:block}
     <div class="inner">
       <span class="kk rv">企画 3</span>
       <h2 class="h2 rv">毎日1輪ずつ咲く<br><em>日替わりクーポン</em></h2>
-      <p class="lead rv">今日咲いている花が、今日のクーポンです。<br>つぼみを押すと、先の日のクーポンも見られます。</p>
+      <p class="lead rv">今日咲いている花が今日のクーポン。つぼみを押すと先の日も見られます。</p>
       <div class="branch" data-days></div>
       <div class="dinfo" data-dinfo></div>
     </div>
@@ -458,16 +472,16 @@ svg.ico{display:block}
     <div class="inner">
       <span class="kk rv">企画 5</span>
       <h2 class="h2 rv">定期購入<br><em>はじめませんか</em></h2>
-      <p class="lead rv">毎日のひとさじを、切らさずに。<br>スーパーSALE中にはじめる方へ特典をご用意しました。</p>
+      <p class="lead rv">毎日のひとさじを切らさずに。スーパーSALE中にはじめる方へ特典をご用意しました。</p>
       <div class="tb rv">
         <div><span class="ic">00<small>%</small></span><p>毎回<br>おトクな価格</p></div>
         <div><span class="ic">0<small>円</small></span><p>送料<br>【仮】</p></div>
         <div><span class="ic">1<small>回目</small></span><p>はじめる方へ<br>特典【仮】</p></div>
       </div>
       <div class="season rv">
-        <div><img src="img/gb10.jpg" alt="" loading="lazy">12月<br>お届け</div>
-        <div><img src="img/gb10.jpg" alt="" loading="lazy">1月<br>お届け</div>
-        <div><img src="img/gb10.jpg" alt="" loading="lazy">2月<br>お届け</div>
+        <div><img src="img/gb10.jpg" alt="" loading="lazy">12月</div>
+        <div><img src="img/gb10.jpg" alt="" loading="lazy">1月</div>
+        <div><img src="img/gb10.jpg" alt="" loading="lazy">2月</div>
       </div>
       <a class="btn sn rv" href="#">定期購入の商品を見る</a>
       <span class="todo" style="background:transparent;color:var(--sun);border-color:var(--sun)">特典内容は準備中</span>
@@ -517,11 +531,11 @@ svg.ico{display:block}
   var T = function(s){ return new Date(s + ":00+09:00").getTime(); };
   var SALE_START = T("2026-12-04T20:00"), SALE_END = T("2026-12-11T01:59") + 59000;
   var ITEMS = {
-    pm08:{name:"マヌカハニー", umf:"UMF8+"},
-    gb10:{name:"プレミアムマヌカハニー", umf:"UMF10+"},
-    gb15:{name:"プレミアムマヌカハニー", umf:"UMF15+"},
-    gb20:{name:"プレミアムマヌカハニー", umf:"UMF20+"},
-    gb05:{name:"プレミアムマヌカハニー", umf:"UMF5+"}
+    pm08:{name:"マヌカハニー", umf:"UMF8+", price:3980},
+    gb10:{name:"プレミアムマヌカハニー", umf:"UMF10+", price:4930},
+    gb15:{name:"プレミアムマヌカハニー", umf:"UMF15+", price:5980},
+    gb20:{name:"プレミアムマヌカハニー", umf:"UMF20+", price:9480},
+    gb05:{name:"プレミアムマヌカハニー", umf:"UMF5+", price:3980}
   };
   var DAYS = [
     {d:"12/4", wk:"金", from:"2026-12-04T20:00", to:"2026-12-04T23:59", ttl:"スタート記念", cp:[{id:"gb10", off:1500, cond:"1個から使えます", key:""},{id:"gb20", off:3000, cond:"1個から使えます", key:""}]},
@@ -552,7 +566,7 @@ svg.ico{display:block}
   DAYS.forEach(function(d){ d.s = T(d.from); d.e = T(d.to) + 59000; });
 
   // ---- 絵: ポフツカワ(赤いおしべが放射状に広がる花) ----
-  function flowerPath(n, r1, r2, seed, tr, sw){
+  function flowerPath(n, r1, r2, seed, tr, sw, col){
     var s = "", tips = "";
     for (var i = 0; i < n; i++) {
       var a = (i / n) * Math.PI * 2 + (seed || 0);
@@ -561,12 +575,12 @@ svg.ico{display:block}
       s += "M0 0L" + x + " " + y;
       tips += '<circle cx="' + x + '" cy="' + y + '" r="' + (tr || 2.4) + '"/>';
     }
-    return '<path d="' + s + '" stroke="#cf1f36" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round"/><g fill="#ffd25a">' + tips + '</g>';
+    return '<path d="' + s + '" stroke="' + (col || "#cf1f36") + '" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round"/><g fill="#ffd25a">' + tips + '</g>';
   }
-  var defs = '<symbol id="flower" viewBox="-50 -50 100 100">' + flowerPath(40, 26, 44) + '<circle r="9" fill="#9b1023"/></symbol>' +
+  var defs = '<symbol id="flower" viewBox="-50 -50 100 100"><circle r="30" fill="#cf1f36" opacity=".10"/>' + flowerPath(34, 14, 28, .09, 1.2, .9, "#a3122a") + flowerPath(64, 26, 46, 0, 1.5, 1, "#e0263c") + '<circle r="5" fill="#7d0d1c"/></symbol>' +
     '<symbol id="flowerBig" viewBox="-50 -50 100 100">' + flowerPath(90, 36, 49, 0, 1.3, 1) + flowerPath(60, 30, 42, .05, 1.2, 1) + '</symbol>' +
     '<symbol id="bud" viewBox="-50 -50 100 100"><path d="M0 46V8" stroke="#3c5a2e" stroke-width="4"/><ellipse cy="-4" rx="18" ry="24" fill="#5d7f43"/><path d="M-10-20q10-14 20 0" stroke="#cf1f36" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 18 L-14 2M0 18 L14 2" stroke="#3c5a2e" stroke-width="3"/></symbol>' +
-    '<symbol id="leaf" viewBox="0 0 60 24"><path d="M2 12q28-22 56 0Q30 34 2 12z" fill="#3c5a2e"/><path d="M6 12h48" stroke="#fff" stroke-width="1.2" opacity=".45"/></symbol>' +
+    '<symbol id="leaf" viewBox="0 0 60 24"><path d="M2 12q28-20 56 0Q30 32 2 12z" fill="#5a7a50"/><path d="M2 12q28 20 56 0z" fill="#46663e"/><path d="M6 12h48" stroke="#dfe8d6" stroke-width=".8" opacity=".7"/></symbol>' +
     '<symbol id="cluster" viewBox="-60 -60 120 120"><use href="#leaf" x="-60" y="10" width="60" height="24" transform="rotate(-20)"/><use href="#leaf" x="0" y="-30" width="60" height="24" transform="rotate(25)"/><use href="#leaf" x="-30" y="26" width="56" height="22" transform="rotate(70)"/>' +
       '<use href="#flower" x="-50" y="-50" width="78" height="78"/><use href="#flower" x="-14" y="-20" width="64" height="64"/><use href="#flower" x="-46" y="0" width="52" height="52"/></symbol>' +
     '<symbol id="bee" viewBox="0 0 40 32"><g class="wg"><ellipse cx="17" cy="8" rx="8" ry="6" fill="#fff" opacity=".85"/><ellipse cx="25" cy="9" rx="6" ry="5" fill="#fff" opacity=".7"/></g><ellipse cx="20" cy="19" rx="13" ry="9" fill="#ffc21a"/><path d="M15 11v16M21 10v18M27 12v14" stroke="#2b1a12" stroke-width="3"/><circle cx="33" cy="18" r="5" fill="#2b1a12"/></symbol>';
@@ -621,9 +635,10 @@ svg.ico{display:block}
         : (c.key ? '<a class="btn" href="' + CG + c.key + '&rt=">クーポンを獲得する</a>' : '<a class="btn dis">クーポン準備中</a>'));
       return '<div class="tk"><a href="https://item.rakuten.co.jp/manuka/' + c.id + '/"><img src="img/' + c.id + '.jpg" alt="' + it.name + ' ' + it.umf + '" loading="lazy"></a>' +
         '<div><p class="nm"><span class="nw">' + it.name + '</span><br><b>' + it.umf + '</b></p>' +
-        '<span class="off">' + offYen(c.off) + '</span><p class="cond">' + c.cond + '</p></div>' + btn + '</div>';
+        '<span class="off">' + offYen(c.off) + '</span><p class="cond">' + c.cond + '</p></div>' +
+        '<p class="pr"><s>通常 ' + yen(it.price) + '円</s><span class="ar"></span><span>クーポン利用で<b>' + yen(it.price - c.off) + '</b>円</span></p>' + btn + '</div>';
     }).join("");
-    html += '</div><p class="all">※クーポンは毎日切り替わります。毎日のぞいてみてください。</p>';
+    html += '</div><p class="all">※クーポンは毎日切り替わります</p>';
     $("[data-dinfo]").innerHTML = html;
   }
 
@@ -673,7 +688,8 @@ svg.ico{display:block}
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, {threshold:.15}) : null;
-  $$(".rv").forEach(function(el){ io ? io.observe(el) : el.classList.add("in"); });
+  var all = /[?&]shot/.test(location.search); // 確認用: ?shot で最初から全部表示
+  $$(".rv").forEach(function(el){ io && !all ? io.observe(el) : el.classList.add("in"); });
   if ("IntersectionObserver" in window) {
     var played = false;
     new IntersectionObserver(function(es){
@@ -683,6 +699,10 @@ svg.ico{display:block}
 
   var fab = $("[data-fab]");
   window.addEventListener("scroll", function(){ fab.classList.toggle("show", window.scrollY > $(".menu").offsetTop + 400); }, {passive:true});
+
+  // 期間中の最大割引額
+  var maxOff = Math.max.apply(null, DAYS.map(function(d){ return Math.max.apply(null, d.cp.map(function(c){ return c.off; })); }));
+  $("[data-maxoff]").innerHTML = offYen(maxOff);
 
   renderDays(); renderInfo(); tick();
   setInterval(tick, 1000);
