@@ -129,10 +129,12 @@ svg.ico{display:block}
 .deal .r small{font-weight:900;font-size:min(5vw,22px);color:#fff}
 .deal .off{font-size:min(15vw,78px)}
 /* エントリーの赤いカード */
-.ecard{background:var(--red);color:#fff;border-radius:26px;padding:20px 16px 18px;text-align:center;box-shadow:0 12px 26px rgba(155,16,35,.3)}
+.ecard{background:var(--red);color:#fff;border-radius:26px;padding:20px 10px 18px;text-align:center;box-shadow:0 12px 26px rgba(155,16,35,.3)}
 .ecard .k{font-weight:900;font-size:min(7vw,34px);line-height:1.3}
 .ecard .k b{color:var(--sun)}
-.ecard .pt{color:var(--sun);font-size:min(26vw,160px);margin-top:4px}
+.ecard .pt{display:flex;justify-content:center;align-items:baseline;color:var(--sun);font-size:min(27vw,170px);margin-top:4px}
+.ecard .pt b,.ecard .pt .w,.ecard .pt .x{line-height:1}
+.ecard .pt .w{font-size:max(.33em,20px);margin-right:.06em}
 .ecard .pt .w{color:#fff}
 .ecard .when{font-weight:700;font-size:16px;color:#ffe3e3;margin-top:6px}
 .ecard .btn{max-width:460px;margin:12px auto 0;font-size:min(6.4vw,28px);padding:16px 12px}
@@ -162,7 +164,8 @@ svg.ico{display:block}
 .rows a:hover .flap--go{background:linear-gradient(var(--leaf) 0 50%,var(--leaf-d) 50%);color:#fff}
 .flap{position:relative;display:flex;align-items:center;justify-content:center;height:56px;border-radius:8px;background:linear-gradient(#fff 0 50%,#f6ecdc 50%);color:var(--ink);font-weight:700;font-size:19px;line-height:1;white-space:nowrap;overflow:hidden;box-shadow:0 3px 0 var(--red-d)}
 .flap:after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(155,16,35,.35)}
-.flap--no{font-family:var(--en);font-weight:600;font-size:30px;color:var(--leaf);background:linear-gradient(var(--sun) 0 50%,#f6c03c 50%)}
+.flap--no{background:linear-gradient(#fff 0 50%,#f6ecdc 50%)}
+.flap--no img{width:34px;height:auto;position:relative;z-index:1}
 .flap--name{padding:0 10px;letter-spacing:.03em}
 .flap--name em{font-style:normal;color:var(--red);font-family:var(--en);font-weight:600;font-size:1.25em}
 .flap--go{color:var(--leaf);transition:background .2s,color .2s}
@@ -189,12 +192,19 @@ svg.ico{display:block}
 .candy{background:var(--sand)}
 .cd-vis{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:20px}
 .cd-vis .three{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;background:#fff;border-radius:20px;padding:12px 8px}
-.cd-vis .three .im{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.cd-vis .three img{border-radius:10px;aspect-ratio:1/1}
+.cd-vis .three .im{position:relative;width:100%;aspect-ratio:1/1}
+.cd-vis .three img{position:absolute;width:62%;aspect-ratio:1/1;border-radius:10px;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.15)}
+.cd-vis .three img:nth-child(1){left:0;top:24%}
+.cd-vis .three img:nth-child(2){left:19%;top:0;z-index:1}
+.cd-vis .three img:nth-child(3){right:0;top:24%;z-index:2}
 .cd-vis p{font-weight:900;font-size:min(4.6vw,20px);margin-top:6px}
 .cd-vis p b{font-family:var(--en);font-size:1.4em;color:var(--red)}
 .cd-vis .pl{font-family:var(--en);font-weight:600;font-size:42px;color:var(--red);line-height:1}
 .cd-vis .gift{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--sun);border-radius:20px;padding:12px 8px}
+.cd-vis .gift img{width:100%;aspect-ratio:1/1;border-radius:12px}
+.cd-vis .gift .pz{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:2px 12px;white-space:nowrap;z-index:1}
+.cd-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:16px;color:var(--red);border-bottom:2px solid var(--red);padding-bottom:2px}
+.cd-link:after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
 .drops{position:relative;width:86%;max-width:190px;aspect-ratio:1.5/1}
 .drops i{position:absolute;width:42%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d0 0 10%,#ffbe3b 38%,#d9800c 100%);box-shadow:0 4px 8px rgba(150,80,0,.3)}
 .drops i:nth-child(1){left:4%;top:30%}
@@ -288,7 +298,7 @@ svg.ico{display:block}
 .wg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .wg div{min-width:0;background:var(--sand);border-radius:18px;padding:14px 10px}
 .wg b{display:block;font-family:var(--en);font-weight:600;font-size:30px;line-height:1;color:var(--leaf)}
-.wg h3{white-space:nowrap;font-size:min(4.2vw,18px);font-weight:700;line-height:1.4;margin-top:6px;word-break:auto-phrase}
+.wg h3{white-space:nowrap;font-size:min(4.2vw,18px);font-weight:700;line-height:1.4;margin-top:0;word-break:auto-phrase}
 .wg p{font-size:15px;color:var(--sub);margin-top:4px;line-height:1.55}
 
 .notes{background:#fff;padding:30px 16px 24px}
@@ -410,19 +420,18 @@ svg.ico{display:block}
   <!-- ② キャンディー -->
   <section class="sec candy" id="candy">
     <div class="inner">
-      <span class="kk rv">企画 2</span>
       <h2 class="h2 rv"><em>マヌカキャンディー</em><br>3点購入でプレゼント</h2>
       <div class="cd-vis rv">
         <div class="three"><div class="im"><img src="img/gb10.jpg" alt="" loading="lazy"><img src="img/gb15.jpg" alt="" loading="lazy"><img src="img/pm08.jpg" alt="" loading="lazy"></div><p><b>3</b>点で</p></div>
         <span class="pl">+</span>
-        <div class="gift"><div class="drops" aria-hidden="true"><i></i><i></i><i></i></div><p class="nw">キャンディー</p></div>
+        <a class="gift" href="https://item.rakuten.co.jp/manuka/c016/"><span class="pz">プレゼント</span><img src="img/c016.jpg" alt="マヌカキャンディー UMF10+ MGO261+" loading="lazy"><p class="nw">キャンディー</p></a>
       </div>
       <div class="steps rv">
-        <div><b>1</b>カートへ</div><i></i>
-        <div><b>2</b>3点以上購入</div><i></i>
-        <div><b>3</b>一緒にお届け</div>
+        <div>カートへ</div><i></i>
+        <div>3点以上購入</div><i></i>
+        <div>一緒にお届け</div>
       </div>
-      <span class="todo">キャンディー写真・対象条件は準備中</span>
+      <a class="cd-link" href="https://item.rakuten.co.jp/manuka/c016/">プレゼントのマヌカキャンディーを見る</a><br><span class="todo">対象条件は準備中</span>
       <div class="note">
         <p>※1回のご注文で3点以上が対象です（同じ商品でも組み合わせでも可）【仮】</p>
         <p>※なくなり次第終了します。【仮】</p>
@@ -433,7 +442,6 @@ svg.ico{display:block}
   <!-- ③ 日替わり -->
   <section class="sec daily" id="daily">
     <div class="inner">
-      <span class="kk rv">企画 3</span>
       <h2 class="h2 rv">毎日1輪ずつ咲く<br><em>日替わりクーポン</em></h2>
       <p class="lead rv">今日咲いている花が今日のクーポン。つぼみを押すと先の日も見られます。</p>
       <div class="branch" data-days></div>
@@ -444,7 +452,6 @@ svg.ico{display:block}
   <!-- ④ 福袋・OUTLET -->
   <section class="sec fuku" id="fuku">
     <div class="inner">
-      <span class="kk rv">企画 4</span>
       <h2 class="h2 rv">食べ比べ福袋や<br><em>OUTLET</em>がおトク</h2>
       <div class="fk">
         <article class="fc rv">
@@ -474,7 +481,6 @@ svg.ico{display:block}
   <section class="sec teiki" id="teiki">
     <div class="inner">
       <img class="jar rv" src="img/il/jar.png" alt="" loading="lazy">
-      <span class="kk rv">企画 5</span>
       <h2 class="h2 rv nw">定期購入<em>はじめませんか</em></h2>
       <p class="lead rv"><span class="nw">スーパーSALE</span>中にはじめる方へ特典をご用意しました。</p>
       <div class="tb rv">
@@ -498,10 +504,10 @@ svg.ico{display:block}
     <div class="inner">
       <h2 class="h2 rv nw">おトクでも<em>品質はそのまま</em></h2>
       <div class="wg">
-        <div class="rv"><b>01</b><h3>毎年NZへ現地視察</h3><p>生産者や養蜂場を自分たちの目で確かめています。</p></div>
-        <div class="rv"><b>02</b><h3>温度を管理して輸入</h3><p>温度を管理できるコンテナで日本まで運んでいます。</p></div>
-        <div class="rv"><b>03</b><h3>日本でも再検査</h3><p>国内でもあらためて検査し、数値を確かめています。</p></div>
-        <div class="rv"><b>04</b><h3>なめらかな口あたり</h3><p>クセが少なくクリーミー。そのままひとさじでも。</p></div>
+        <div class="rv"><h3>毎年NZへ現地視察</h3><p>生産者や養蜂場を自分たちの目で確かめています。</p></div>
+        <div class="rv"><h3>温度を管理して輸入</h3><p>温度を管理できるコンテナで日本まで運んでいます。</p></div>
+        <div class="rv"><h3>日本でも再検査</h3><p>国内でもあらためて検査し、数値を確かめています。</p></div>
+        <div class="rv"><h3>なめらかな口あたり</h3><p>クセが少なくクリーミー。そのままひとさじでも。</p></div>
       </div>
     </div>
   </section>
@@ -673,12 +679,12 @@ svg.ico{display:block}
     });
   }
   $("[data-rows]").innerHTML = MENU.map(function(m, i){
-    return '<li><a href="' + m.href + '"><span class="flap flap--no">' + (i + 1) + '</span><span class="flap flap--name">' + m.name + '</span><span class="flap flap--go" aria-hidden="true"></span></a></li>';
+    return '<li><a href="' + m.href + '"><span class="flap flap--no"><img src="img/il/flower2.png" alt=""></span><span class="flap flap--name">' + m.name + '</span><span class="flap flap--go" aria-hidden="true"></span></a></li>';
   }).join("");
   function playBoard(){
     $$("[data-rows] a").forEach(function(a, i){
       setTimeout(function(){
-        Promise.all([spin(a.querySelector(".flap--no"), String(i + 1), 6, 60), spin(a.querySelector(".flap--name"), MENU[i].name, 9 + i * 2, 60, plainLen(MENU[i].name))]).then(function(){
+        spin(a.querySelector(".flap--name"), MENU[i].name, 9 + i * 2, 60, plainLen(MENU[i].name)).then(function(){
           a.classList.remove("is-set"); void a.offsetWidth; a.classList.add("is-set");
         });
       }, i * 160);
