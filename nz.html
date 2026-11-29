@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>真夏のクリスマス 楽天スーパーSALE｜マヌカハニー専門 グリーンベイ</title>
+<title>真夏のクリスマス｜マヌカハニー専門 グリーンベイ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -137,6 +137,12 @@ svg.ico{display:block}
 .deal .r small{font-weight:900;font-size:min(5vw,22px);color:#fff}
 .deal .off{font-size:min(15vw,78px)}
 /* エントリーの赤いカード */
+.ssbox{position:relative;margin-top:34px;border:3px solid var(--red);border-radius:24px;padding:30px 10px 12px;background:#fff;text-align:center}
+.ssbox-lb{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);white-space:nowrap;background:var(--red);color:#fff;font-weight:900;font-size:min(6vw,28px);line-height:1;border-radius:999px;padding:10px 22px}
+.ssbox-lb small{font-family:var(--en);font-weight:600;font-size:.62em}
+.ssbox-dt{font-family:var(--en);font-weight:600;font-size:min(5.4vw,24px);white-space:nowrap}
+.ssbox-cd{font-weight:700;font-size:16px;color:var(--sub);white-space:nowrap}
+.ssbox-cd b{font-family:var(--en);font-size:22px;color:var(--red);font-variant-numeric:tabular-nums}
 .ecard{background:var(--red);color:#fff;border-radius:26px;padding:20px 10px 18px;text-align:center;box-shadow:0 12px 26px rgba(155,16,35,.3)}
 .ecard .k{font-weight:900;font-size:min(7vw,34px);line-height:1.3}
 .ecard .k b{color:var(--sun)}
@@ -341,6 +347,8 @@ svg.ico{display:block}
   .side .ss-alt small{display:block;font-family:var(--en);font-weight:600;font-size:18px;color:var(--ink)}
   .side .tag p.ss-date{margin-top:12px;font-family:var(--en);font-weight:600;font-size:20px;line-height:1.5;color:#fff}
   .side .tag p.ss-date small{display:inline;margin:0;font-family:var(--jp);font-size:14px}
+  .side .tag p.ttl{font-size:40px;line-height:1.2;white-space:normal}
+  .side .tag .sst{display:inline-block;background:#fff;color:var(--red);font-weight:700;font-size:15px;border-radius:999px;padding:2px 14px;margin-bottom:8px}
   .side .tag a.g{color:#fff;background:var(--leaf);box-shadow:0 4px 0 var(--leaf-d)}
   .fab{display:none}
 }
@@ -369,20 +377,17 @@ svg.ico{display:block}
 <!-- 共通の絵(ポフツカワの花・つぼみ・葉・ミツバチ)はJSで作る -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
-<!-- PC 両脇(左=スーパーSALEの公式ロゴ / 右=エントリー) -->
+<!-- PC 両脇(左=タイトル / 右=エントリー) -->
 <div class="side l">
   <div class="tag">
-    <div class="ss-logo">
-      <!-- 公式ロゴ画像を img/ss-logo.png に置くと表示。無いあいだは文字で代わりに表示 -->
-      <img src="img/ss-logo.png" alt="楽天スーパーSALE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-      <span class="ss-alt"><small>Rakuten</small>スーパーSALE</span>
-    </div>
-    <p class="ss-date">12.4<small>(金)</small> 20:00〜<br>12.11<small>(金)</small> 1:59</p>
+    <p class="ttl">真夏の<br>クリスマス</p>
+    <small>ニュージーランドは<br>マヌカの花が咲く夏</small>
+    <p class="ss-date">12.1<small>(火)</small> 〜 12.31<small>(木)</small></p>
     <a class="g" href="#menu">12月の企画を見る</a>
   </div>
 </div>
 <div class="side r">
-  <div class="tag"><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">毎日かわるクーポン<br>最大<b>3,000</b>円OFF</a></div>
+  <div class="tag"><span class="sst">12/1〜12/31</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">毎日かわるクーポン<br>最大<b>3,000</b>円OFF</a></div>
 </div>
 
 <div class="sky" data-snow="1200" aria-hidden="true"></div>
@@ -400,8 +405,8 @@ svg.ico{display:block}
     <div class="snow" data-snow="1100" aria-hidden="true"></div>
     <p class="fv-kick"><img src="img/il/flower2.png" alt="" loading="lazy">ニュージーランドはいま夏<img src="img/il/flower2.png" alt="" loading="lazy"></p>
     <h1 class="fv-title"><span>真夏の</span><span>クリスマス</span></h1>
-    <p class="fv-sale"><span><small>Rakuten</small> スーパーSALE</span></p>
-    <p class="fv-date">12.4<i>金</i>20:00<span class="ar"></span>12.11<i>金</i>1:59</p>
+    <p class="fv-sale"><span>12月の1か月間 開催</span></p>
+    <p class="fv-date">12.1<i>火</i>0:00<span class="ar"></span>12.31<i>木</i>23:59</p>
     <p class="fv-cd" data-cd></p>
 
     <div class="arch">
@@ -423,9 +428,14 @@ svg.ico{display:block}
     <div class="ecard">
       <p class="k">エントリーで<b>全品</b></p>
       <span class="pt"><span class="w">ポイント</span><b>10</b><span class="x">倍</span></span>
-      <p class="when">12/4(金)20:00〜12/11(金)1:59</p>
+      <p class="when">12/1(火)0:00〜12/31(木)23:59</p>
       <a class="btn sn" href="#" data-entry>エントリーする</a>
       <p class="sm">※お買い物の前にエントリーしてください</p>
+    </div>
+    <div class="ssbox">
+      <span class="ssbox-lb"><small>Rakuten</small> スーパーSALE</span>
+      <p class="ssbox-dt">12/4(金)20:00〜12/11(金)1:59</p>
+      <p class="ssbox-cd" data-sscd></p>
     </div>
   </section>
 
@@ -506,7 +516,7 @@ svg.ico{display:block}
     <div class="inner">
       <img class="jar rv" src="img/il/jar.png" alt="" loading="lazy">
       <h2 class="h2 rv nw">定期購入<em>はじめませんか</em></h2>
-      <p class="lead rv"><span class="nw">スーパーSALE</span>中にはじめる方へ特典をご用意しました。</p>
+      <p class="lead rv">12月中にはじめる方へ特典をご用意しました。</p>
       <div class="tb rv">
         <div><span class="ic">00<small>%</small></span><p>毎回おトク</p></div>
         <div><span class="ic">0<small>円</small></span><p>送料【仮】</p></div>
@@ -563,7 +573,8 @@ svg.ico{display:block}
   var ENTRY_URL = "";
   var CG = "https://coupon.rakuten.co.jp/getCoupon?getkey=";
   var T = function(s){ return new Date(s + ":00+09:00").getTime(); };
-  var SALE_START = T("2026-12-04T20:00"), SALE_END = T("2026-12-11T01:59") + 59000;
+  var CAMP_START = T("2026-12-01T00:00"), CAMP_END = T("2026-12-31T23:59") + 59000; // 真夏のクリスマス(このページ)
+  var SALE_START = T("2026-12-04T20:00"), SALE_END = T("2026-12-11T01:59") + 59000; // 楽天スーパーSALE
   var ITEMS = {
     pm08:{name:"マヌカハニー", umf:"UMF8+", price:3980},
     gb10:{name:"プレミアムマヌカハニー", umf:"UMF10+", price:4930},
@@ -627,11 +638,11 @@ svg.ico{display:block}
   });
 
   function pad(n){ return (n < 10 ? "0" : "") + n; }
-  function cdText(){
+  function cdText(a, b, endMsg){
     var t = now(), target, lbl;
-    if (t < SALE_START) { target = SALE_START; lbl = "開始まで"; }
-    else if (t <= SALE_END) { target = SALE_END; lbl = "終了まで"; }
-    else return "スーパーSALEは終了しました";
+    if (t < a) { target = a; lbl = "開始まで"; }
+    else if (t <= b) { target = b; lbl = "終了まで"; }
+    else return endMsg;
     var r = Math.max(0, Math.floor((target - t) / 1000));
     var d = Math.floor(r / 86400), h = Math.floor(r % 86400 / 3600), m = Math.floor(r % 3600 / 60), s = r % 60;
     return lbl + ' ' + (d ? '<b>' + d + '</b>日' : '') + '<b>' + pad(h) + '</b>時間<b>' + pad(m) + '</b>分<b>' + pad(s) + '</b>秒';
@@ -677,14 +688,15 @@ svg.ico{display:block}
   }
 
   function tick(){
-    $("[data-cd]").innerHTML = cdText();
+    $("[data-cd]").innerHTML = cdText(CAMP_START, CAMP_END, "キャンペーンは終了しました");
+    $("[data-sscd]").innerHTML = cdText(SALE_START, SALE_END, "スーパーSALEは終了しました");
     var dc = $("[data-dcd]");
     if (dc) {
       var r = Math.max(0, Math.floor((DAYS[sel].e - now()) / 1000));
       dc.innerHTML = '本日のクーポン終了まで <b>' + pad(Math.floor(r / 3600)) + ':' + pad(Math.floor(r % 3600 / 60)) + ':' + pad(r % 60) + '</b>';
     }
     var t = now();
-    $("[data-lamp]").textContent = t < SALE_START ? "まもなく開始" : (t <= SALE_END ? "開催中" : "終了しました");
+    $("[data-lamp]").textContent = t < CAMP_START ? "まもなく開始" : (t <= CAMP_END ? "開催中" : "終了しました");
   }
 
   // ---- 掲示板(パタパタ) ----
