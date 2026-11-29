@@ -232,7 +232,8 @@ svg.ico{display:block}
 .steps div b{display:block;font-family:var(--en);color:var(--leaf);font-size:24px;line-height:1}
 .steps i{width:0;height:0;border:7px solid transparent;border-left:9px solid var(--leaf);border-right:0}
 
-/* ③ 日替わりクーポン */
+/* ③ 日替わりクーポン(スーパーSALE期間だけ) */
+.sspill{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:min(3.9vw,16px);border-radius:999px;padding:3px 14px;white-space:nowrap}
 .daily{background:var(--paper)}
 .branch{position:relative;margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px}
 .dy{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;border-radius:16px;transition:background .2s}
@@ -387,7 +388,7 @@ svg.ico{display:block}
   </div>
 </div>
 <div class="side r">
-  <div class="tag"><span class="sst">12/1〜12/31</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">毎日かわるクーポン<br>最大<b>3,000</b>円OFF</a></div>
+  <div class="tag"><span class="sst">12/1〜12/31</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">SALE期間の日替わりクーポン<br>最大<b>3,000</b>円OFF</a></div>
 </div>
 
 <div class="sky" data-snow="1200" aria-hidden="true"></div>
@@ -420,7 +421,7 @@ svg.ico{display:block}
       <a href="#daily"><img src="img/gb15.jpg" alt="プレミアムマヌカハニー UMF15+"><span>UMF15+</span></a>
       <a href="#daily"><img src="img/gb20.jpg" alt="プレミアムマヌカハニー UMF20+"><span>UMF20+</span></a>
     </div>
-    <a class="deal" href="#daily"><span class="l">毎日かわるクーポンで</span><span class="r"><small>最大</small><span class="off" data-maxoff></span></span></a>
+    <a class="deal" href="#daily"><span class="l">SALE期間の日替わりクーポンで</span><span class="r"><small>最大</small><span class="off" data-maxoff></span></span></a>
   </section>
 
   <!-- ① エントリー -->
@@ -476,6 +477,7 @@ svg.ico{display:block}
   <!-- ③ 日替わり -->
   <section class="sec daily" id="daily">
     <div class="inner">
+      <span class="sspill rv">スーパーSALE期間 12/4〜12/11</span>
       <h2 class="h2 rv"><em>日替わりクーポン</em></h2>
       <p class="lead rv">今日使えるクーポンをチェック</p>
       <div class="branch" data-days></div>
