@@ -63,7 +63,7 @@ svg.ico{display:block}
 .btn.dis:after{display:none}
 
 /* ---- header ---- */
-.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--leaf);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--red-d);color:#fff}
 .hd .logo{font-family:var(--en);font-weight:600;font-size:21px;letter-spacing:.3em;color:var(--sun)}
 .hd small{display:block;white-space:nowrap;font-size:14px;color:#e3ecd9;line-height:1.3}
 .hd a.top{font-size:14px;font-weight:700;border-bottom:1px solid var(--sun);white-space:nowrap}
@@ -324,6 +324,16 @@ svg.ico{display:block}
 .ft .btn{margin:16px auto 0;max-width:360px}
 
 
+/* ===== FV画像 ===== */
+.fv-img{padding:0 0 4px;background:var(--paper)}
+.fv-pic{display:block;width:100%;height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fv-entry{padding:16px 16px 0;scroll-margin-top:10px}
+.fv-entry .btn{max-width:520px;margin:0 auto;font-size:min(6.6vw,30px);padding:16px 12px;box-shadow:0 5px 0 var(--red-d)}
+.fv-entry .sm{font-size:14px;color:var(--sub);margin-top:10px}
+.fv-entry .fv-cd{margin-top:4px}
+.buy .use,.mc .use{font-size:14px;font-weight:700;color:var(--leaf);margin-bottom:4px;white-space:nowrap}
+.teiki .use{font-size:15px;font-weight:700;color:var(--sun);margin-top:8px}
 /* ===== 本番データ用 ===== */
 .fv-mat{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 16px 0;padding:10px 12px;border-radius:16px;background:var(--leaf);color:#fff;font-weight:700;font-size:min(4.4vw,19px);white-space:nowrap}
 .fv-mat span{line-height:1.4}
@@ -434,7 +444,7 @@ svg.ico{display:block}
   .side .tag small{display:block;font-weight:700;font-size:16px;margin-top:8px}
   .side .tag a{display:block;margin-top:12px;background:#fff;color:var(--red);border-radius:14px;font-weight:700;font-size:16px;padding:10px 0;box-shadow:0 4px 0 var(--red-d)}
   .side .tag a.dl{color:#fff;background:var(--ink);box-shadow:none;line-height:1.4;padding:10px 0}
-  .side .tag a.dl b{font-family:var(--en);font-size:30px;color:var(--sun);margin:0 2px}
+  .side .tag a.dl b{font-family:var(--en);font-size:24px;color:var(--sun);margin:0 2px}
   .side .ss-logo{background:#fff;border-radius:18px;padding:16px 14px;box-shadow:0 8px 20px rgba(80,0,10,.3)}
   .side .ss-logo img{width:100%;height:auto}
   .side .ss-alt{display:none;font-weight:900;font-size:30px;line-height:1.15;color:var(--red);white-space:nowrap}
@@ -476,12 +486,12 @@ svg.ico{display:block}
   <div class="tag">
     <p class="ttl">真夏の<br>クリスマス</p>
     <small>ニュージーランドは<br>マヌカの花が咲く夏</small>
-    <p class="ss-date">12.1<small>(火)</small> 〜 12.31<small>(木)</small></p>
+    <p class="ss-date">12.1<small>(火)</small> 10:00〜<br>1.1<small>(金)</small> 9:59</p>
     <a class="g" href="#menu">12月の企画を見る</a>
   </div>
 </div>
 <div class="side r">
-  <div class="tag"><span class="sst">12/1〜12/31</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">スーパーSALEのクーポン<br>1個から最大<b>2,900</b>円OFF</a></div>
+  <div class="tag"><span class="sst">12/1〜1/1</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">スーパーSALEのクーポン<br>1個から最大<b>2,900</b>円OFF</a></div>
 </div>
 
 <div class="sky" data-snow="1200" aria-hidden="true"></div>
@@ -493,40 +503,22 @@ svg.ico{display:block}
     <a class="top" href="https://www.rakuten.co.jp/manuka/">ショップトップ</a>
   </header>
 
-  <!-- FV -->
-  <section class="fv">
-    <div class="sunball" aria-hidden="true"></div>
-    <div class="snow" data-snow="1100" aria-hidden="true"></div>
-    <p class="fv-kick"><img src="img/il/flower2.png" alt="" loading="lazy">ニュージーランドはいま夏<img src="img/il/flower2.png" alt="" loading="lazy"></p>
-    <h1 class="fv-title"><span>真夏の</span><span>クリスマス</span></h1>
-    <p class="fv-sale"><span>12月の1か月間 開催</span></p>
-    <p class="fv-date">12.1<i>火</i>0:00<span class="ar"></span>12.31<i>木</i>23:59</p>
-    <p class="fv-cd" data-cd></p>
-
-    <div class="arch">
-      <div class="ph"><img src="img/leaves.jpg" alt="グリーンベイのマヌカハニー"></div>
-      <span class="fl" style="left:-9%;top:-6%;width:27%"><img src="img/il/branch.png" alt="" loading="lazy"></span>
-      <span class="fl" style="right:-8%;bottom:-5%;width:28%"><img src="img/il/flower.png" alt="" loading="lazy"></span>
-    </div>
-    <div class="jars">
-      <a href="#daily"><img src="img/pm08.jpg" alt="マヌカハニー UMF8+"><span>UMF8+</span></a>
-      <a href="#daily"><img src="img/gb10.jpg" alt="プレミアムマヌカハニー UMF10+"><span>UMF10+</span></a>
-      <a href="#daily"><img src="img/gb15.jpg" alt="プレミアムマヌカハニー UMF15+"><span>UMF15+</span></a>
-      <a href="#daily"><img src="img/gb20.jpg" alt="プレミアムマヌカハニー UMF20+"><span>UMF20+</span></a>
+  <!-- FV(画像) -->
+  <section class="fv fv-img" id="entry">
+    <div class="snow" data-snow="1300" aria-hidden="true"></div>
+    <h1 class="vh">真夏のクリスマスキャンペーン 全品エントリーでポイント10倍 12月1日10:00〜1月1日9:59</h1>
+    <img class="fv-pic" src="img/fv.jpg" width="1200" height="1945" alt="ニュージーランドはいま夏 真夏のクリスマスキャンペーン 全品エントリーでポイント10倍 12月の1か月間開催 12.1 10:00〜1.1 9:59">
+    <div class="fv-entry">
+      <a class="btn" href="#" data-entry>エントリーする</a>
+      <p class="sm">※お買い物の前にエントリーしてください</p>
+      <p class="fv-cd" data-cd></p>
     </div>
     <a class="deal" href="#daily"><span class="l">スーパーSALEクーポンで1個から</span><span class="r"><small>最大</small><span class="off" data-maxoff></span></span></a>
     <a class="fv-mat" href="#matome"><span>まとめ買いクーポン配布中<br>3個以上で最大</span><span class="off"><b>47</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></a>
   </section>
 
-  <!-- ① エントリー -->
-  <section class="entry" id="entry">
-    <div class="ecard">
-      <p class="k">エントリーで<b>全品</b></p>
-      <span class="pt"><span class="w">ポイント</span><b>10</b><span class="x">倍</span></span>
-      <p class="when">12/1(火)0:00〜12/31(木)23:59</p>
-      <a class="btn sn" href="#" data-entry>エントリーする</a>
-      <p class="sm">※お買い物の前にエントリーしてください</p>
-    </div>
+  <!-- スーパーSALEの告知 -->
+  <section class="entry">
     <div class="ssbox">
       <span class="ssbox-lb"><small>Rakuten</small> スーパーSALE</span>
       <p class="ssbox-dt">12/4(金)20:00〜12/11(金)1:59</p>
@@ -642,6 +634,7 @@ svg.ico{display:block}
       </table>
       <p class="ttb-n">上段＝定期価格／下段＝初回5%OFF</p>
       <a class="btn sn rv" data-teiki href="#">初回5%OFFクーポンを獲得する</a>
+      <p class="use" data-teiki-n></p>
       <div class="note">
         <p>※定期購入の初回お届け分のみ5%OFFです。2回目以降は通常の定期価格です。他のクーポンとの併用はできません。</p>
         <p>※10+は入荷の遅れで在庫が少ないため、在庫しだいで内容を変えることがあります。</p>
@@ -666,7 +659,7 @@ svg.ico{display:block}
   <div class="notes">
     <h3>ご注意ください</h3>
     <div class="note">
-      <p>※ポイント10倍はエントリーが必要です（12/1〜12/31）。エントリー後のお買い物が対象です。</p>
+      <p>※ポイント10倍はエントリーが必要です（12/1(火)10:00〜1/1(金)9:59）。エントリー後のお買い物が対象です。</p>
       <p>※12/4(金)20:00〜23:59と12/5(土)は店舗ポイント2倍です（ポイント10倍とは別のキャンペーンです）。</p>
       <p>※クーポンは通常購入のみ対象です（定期購入には使えません。定期は初回5%OFFクーポンをご利用ください）。</p>
       <p>※クーポンの併用・分割発送はできません。各クーポンはお一人様1回までです。</p>
@@ -694,7 +687,7 @@ svg.ico{display:block}
   var ENTRY_URL = "";
   var CG = "https://coupon.rakuten.co.jp/getCoupon?getkey=";
   var T = function(s){ return new Date(s + ":00+09:00").getTime(); };
-  var CAMP_START = T("2026-12-01T00:00"), CAMP_END = T("2026-12-31T23:59") + 59000; // 真夏のクリスマス(このページ)
+  var CAMP_START = T("2026-12-01T10:00"), CAMP_END = T("2027-01-01T09:59") + 59000; // 真夏のクリスマス(このページ)
   var SALE_START = T("2026-12-04T20:00"), SALE_END = T("2026-12-11T01:59") + 59000; // 楽天スーパーSALE
   // ---- 商品(税込) ----
   var ITEMS = {
@@ -818,11 +811,12 @@ svg.ico{display:block}
   }
   function buyBox(r, s, n, off, key, it){
     var total = it.price * n - off;
-    var lbl = s === "end" ? "終了しました" : (s === "soon" ? md(r.from) + " " + hm(r.from) + "から" : "クーポン獲得");
+    var lbl = s === "end" ? "終了しました" : "クーポン獲得";
     return '<div class="buy"><span class="q">' + n + '個なら</span><span class="off">' + offYen(off) + '</span>' +
       '<p class="pr">' + (n === 1 ? "クーポン利用で" : n + "個で") + '<b>' + yen(total) + '<u>円</u></b></p>' +
       (n === 2 ? '<p class="per">1個あたり' + yen(total / 2) + '円</p>' : "") + '<span class="sp"></span>' +
-      '<a class="btn' + (s === "live" ? "" : " dis") + '"' + (s === "live" ? ' href="' + CG + key + '&rt="' : "") + '>' + lbl + '</a></div>';
+      (s === "soon" ? '<p class="use">' + md(r.from) + ' ' + hm(r.from) + 'から使えます</p>' : "") +
+      '<a class="btn' + (s === "end" ? " dis" : "") + '"' + (s !== "end" ? ' href="' + CG + key + '&rt="' : "") + '>' + lbl + '</a></div>';
   }
   function renderRound(){
     var r = ROUNDS[sel], s = st(r);
@@ -843,7 +837,12 @@ svg.ico{display:block}
   }
   // まとめ買い(常設)。URLはいま使える回のものに自動で切り替え
   function matome(it){ var total = it.price * 3, d = Math.floor(total * it.rate / 100); return {total: total - d, per: Math.round((total - d) / 3)}; }
-  function liveRound(){ for (var i = ROUNDS.length - 1; i >= 0; i--) if (st(ROUNDS[i]) === "live") return ROUNDS[i]; return null; }
+  // いま使える回、なければ次に始まる回(先に獲得できる)
+  function liveRound(){
+    for (var i = ROUNDS.length - 1; i >= 0; i--) if (st(ROUNDS[i]) === "live") return ROUNDS[i];
+    for (var j = 0; j < ROUNDS.length; j++) if (st(ROUNDS[j]) === "soon") return ROUNDS[j];
+    return null;
+  }
   function renderMatome(){
     var lr = liveRound();
     $("[data-matome]").innerHTML = IDS.map(function(id){
@@ -851,13 +850,15 @@ svg.ico{display:block}
       return '<div class="mc"><img src="img/' + id + '.jpg" alt="" loading="lazy"><span class="u">' + it.umf + '</span><span class="q">3個以上で</span>' +
         '<span class="off"><b>' + it.rate + '</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span>' +
         '<p class="pr">3個で<b>' + yen(m.total) + '</b>円<br>1個 約' + yen(m.per) + '円</p><span class="sp"></span>' +
+        (lr && st(lr) === "soon" ? '<p class="use">' + md(lr.from) + ' ' + hm(lr.from) + 'から使えます</p>' : "") +
         (lr ? '<a class="btn" href="' + CG + lr.c[id][4] + '&rt=">クーポン獲得</a>' : '<a class="btn dis">準備中</a>') + '</div>';
     }).join("");
   }
   function renderTeiki(){
     var t = now(), a = $("[data-teiki]");
-    if (t >= TEIKI_S && t <= TEIKI_E) { a.href = CG + TEIKI_KEY + "&rt="; a.className = "btn sn"; a.textContent = "初回5%OFFクーポンを獲得する"; }
-    else { a.removeAttribute("href"); a.className = "btn dis"; a.textContent = t < TEIKI_S ? "12/4(金)20:00から獲得できます" : "終了しました"; }
+    var n = $("[data-teiki-n]");
+    if (t <= TEIKI_E) { a.href = CG + TEIKI_KEY + "&rt="; a.className = "btn sn"; a.textContent = "初回5%OFFクーポンを獲得する"; n.textContent = t < TEIKI_S ? "12/4(金)20:00から使えます" : ""; }
+    else { a.removeAttribute("href"); a.className = "btn dis"; a.textContent = "終了しました"; n.textContent = ""; }
   }
 
   function tick(){
