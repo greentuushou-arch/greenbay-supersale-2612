@@ -444,7 +444,9 @@ svg.ico{display:block}
 .mat h3{font-weight:900;font-size:min(6vw,28px);line-height:1.35}
 .mat-l{font-weight:900;font-size:min(5.6vw,26px)}
 .mat-l em{font-style:normal;color:var(--sun)}
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mc{min-width:0}
+@media (max-width:599px){.mgrid{gap:6px}.mc{padding:10px 4px}.mc img{width:78%}.mc .u{font-size:18px}.mc .q{font-size:14px}.mc .off{font-size:min(11vw,46px)}.mc .pr{font-size:14px;letter-spacing:0;white-space:nowrap}.mc .t3{display:none}.mc .use{font-size:14px;white-space:normal;line-height:1.3}.mc .btn{font-size:14px;padding:9px 2px;gap:4px}}
 .mc{display:flex;flex-direction:column;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:10px 6px}
 .mc img{width:58%;aspect-ratio:1/1;border-radius:10px}
 .mc .u{font-family:var(--en);font-weight:700;font-size:20px;margin-top:4px;line-height:1.1}
@@ -572,7 +574,7 @@ svg.ico{display:block}
       <p class="fv-cd" data-cd></p>
     </div>
     <a class="deal" href="#daily"><span class="l">スーパーSALEクーポンで1個から</span><span class="r"><small>最大</small><span class="off" data-maxoff></span></span></a>
-    <a class="fv-mat" href="#matome"><span>まとめ買いクーポン配布中<br>3個以上で最大</span><span class="off"><b>47</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></a>
+    <a class="fv-mat" href="#matome"><span>まとめ買いクーポン配布中<br>3個以上で最大</span><span class="off"><b>40</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></a>
   </section>
 
   <!-- スーパーSALEの告知 -->
@@ -637,7 +639,7 @@ svg.ico{display:block}
       <!-- まとめ買い(常設・期間限定の表記はしない) -->
       <div class="mat" id="matome">
         <h3>まとめ買いクーポン配布中</h3>
-        <p class="mat-l">3個以上で<em>最大47%OFF</em></p>
+        <p class="mat-l">3個以上で<em>最大40%OFF</em></p>
         <div class="mgrid" data-matome></div>
         <div class="note">
           <p>※まとめ買いクーポンは、通常時も同じ割引率で配布している常設のクーポンです。</p>
@@ -647,17 +649,12 @@ svg.ico{display:block}
     </div>
   </section>
 
-  <!-- 食べ比べ・アウトレット -->
+  <!-- アウトレット -->
   <section class="sec fuku" id="fuku">
     <div class="inner">
       <span class="sspill rv">12/3(木)20:00から販売</span>
-      <h2 class="h2 rv">食べ比べや<br><em>アウトレット</em>がおトク</h2>
+      <h2 class="h2 rv nw"><em>アウトレット</em>がおトク</h2>
       <div class="fk">
-        <article class="oc rv">
-          <a href="https://item.rakuten.co.jp/manuka/gb10and15/"><img src="https://shop.r10s.jp/manuka/cabinet/08196990/11000214/imgrc0117770242.jpg" alt="UMF10+・UMF15+ 2個セット 食べ比べ" loading="lazy"></a>
-          <div><p class="nm">UMF10+・UMF15+<br>2個セット 食べ比べ</p><p class="pr">6,200<u>円</u></p></div>
-          <a class="btn" href="https://item.rakuten.co.jp/manuka/gb10and15/">商品ページへ</a>
-        </article>
         <article class="oc rv">
           <span class="badge">数量限定</span>
           <a class="crop" href="https://item.rakuten.co.jp/manuka/k15_2/"><img src="https://shop.r10s.jp/manuka/cabinet/geji/karikari15_fuku-min.jpg" alt="UMF15+ 250g 2個セット" loading="lazy"></a>
@@ -765,7 +762,7 @@ svg.ico{display:block}
   // ---- 商品(税込) ----
   var ITEMS = {
     pm08:{line:"マヌカハニー", umf:"UMF8+", mgo:"MGO180+", price:3980, min2:4000, rate:40, min3:10000},
-    gb10:{line:"プレミアムマヌカハニー", umf:"UMF10+", mgo:"MGO261+", price:4930, min2:5000, rate:47, min3:10000},
+    gb10:{line:"プレミアムマヌカハニー", umf:"UMF10+", mgo:"MGO261+", price:4930, min2:5000, rate:0, min3:0},   // 10+の3個用は12/2〜12/11 1:59の回で廃止
     gb15:{line:"プレミアムマヌカハニー", umf:"UMF15+", mgo:"MGO512+", price:5980, min2:6000, rate:40, min3:12000},
     gb20:{line:"プレミアムマヌカハニー", umf:"UMF20+", mgo:"MGO826+", price:9480, min2:10000, rate:35, min3:19000}
   };
@@ -774,27 +771,27 @@ svg.ico{display:block}
   var ROUNDS = [
     {pre:true, name:"スーパーSALE前のクーポン", short:"SALE前", d:"12/2〜12/4 19:59", from:"2026-12-02T00:00", to:"2026-12-04T19:59", tags:["枚数制限なし"],
      c:{pm08:[1050,2500,"SEMwVS1HQlA5LTBKQU0tSlBYVQ--","QTAzQi05RDZVLVlNR1otUUpTVg--","SEtHUC1XQkJaLUUzUVktNEgySQ--"],
-        gb10:[1700,4100,"QjY0Vy1QU1pPLUpHTkQtTVZDWQ--","WllYWi0zRTJOLU9IT0EtWjNXMA--","TVRIMC1WWVhLLTRVWkMtVU8xSw--"],
+        gb10:[1700,4100,"QjY0Vy1QU1pPLUpHTkQtTVZDWQ--","WllYWi0zRTJOLU9IT0EtWjNXMA--",""],
         gb15:[1650,4200,"UFFENC1CVVk5LUJDUVQtWThVNA--","UUVDUC0wVkZZLVdWNjAtS0dQQg--","OVlOQy1ZUFdaLVJRREItTVAyVQ--"],
         gb20:[2750,5900,"TlZBNi0yOFNYLTdNT0UtVFdHWQ--","VkNYUC1FQ1lHLVBDQ0EtQ1I4QQ--","OUpZSC1YWUJLLVdaU0YtVlY2Rg--"]}},
     {name:"スーパーSALE開始 4時間限定クーポン", short:"スタート4時間", d:"12/4 20:00〜", from:"2026-12-04T20:00", to:"2026-12-04T23:59", tags:["1個用・2個用は先着150名様"], p2:true,
      c:{pm08:[1200,2800,"RFBNVC1XREUyLVM4SlktQlZNSQ--","RjhUTC1HT0dJLUFJNzAtTzJVQQ--","NU9ITS1PM1NHLVVJV0MtT1VTQw--"],
-        gb10:[1850,4250,"VDNWWS1KQ1BaLTBGTVEtUElaOA--","WlZRVi1LQ09ILUNGVk4tR01JNg--","N1lXWi1aVkNRLVVRWEctRzVCTw--"],
+        gb10:[1850,4250,"VDNWWS1KQ1BaLTBGTVEtUElaOA--","WlZRVi1LQ09ILUNGVk4tR01JNg--",""],
         gb15:[1800,4400,"Q0hVSC02MTJVLU5LSkYtVFdYSQ--","QUJPQS1QTlJDLUFDOFctVkFMRg--","WlRBVC1EOE9WLVJBWkEtTk1IRQ--"],
         gb20:[2900,6200,"TklTSi1BSjRELVlOWFQtSUlFSQ--","SjVDOS1YTEIzLVBJVUstSUVPQQ--","VUpCNC1NWDVKLUpURU4tRzk1Qg--"]}},
     {name:"5のつく日 24時間限定クーポン", short:"5のつく日", d:"12/5", from:"2026-12-05T00:00", to:"2026-12-05T23:59", tags:["1個用・2個用は先着150名様"], p2:true,
      c:{pm08:[1150,2700,"M0FKUS1HUDhQLUdKVlUtTEFTVQ--","SVc0Ui1RMlhPLVdYVTEtS1BVNA--","QkdJQy1QQVZYLUVRSzItQVpOQQ--"],
-        gb10:[1800,4200,"Q09JNi1ZSDZSLUxWNTItU0JFTw--","UkNCMi1CUFlTLUJMWUctQ0dFRg--","TUFFQy1HMFlLLVRIR1MtV0QwUg--"],
+        gb10:[1800,4200,"Q09JNi1ZSDZSLUxWNTItU0JFTw--","UkNCMi1CUFlTLUJMWUctQ0dFRg--",""],
         gb15:[1750,4300,"RVcyOS1TSTNELUVHTkgtSFc4TQ--","NEZXRi1XMjBVLVFGSkItRzEyTw--","QUxWUi1CM1hBLVc2SUUtSkRHRw--"],
         gb20:[2850,6100,"QkcwMC1CQVcwLU5GQVMtRFpaMA--","UlhVUC1XSU5RLUdZWVotVlQ5MA--","R1Q0Vi1PWFlZLVVBUk4tV1U5Tw--"]}},
     {name:"スーパーSALE中のクーポン", short:"SALE中ずっと", d:"12/6〜12/11", from:"2026-12-06T00:00", to:"2026-12-11T01:59", tags:["枚数制限なし"],
      c:{pm08:[1100,2600,"OUZTUi1ETVJRLVVQQkQtVElBSg--","Qk5MNi1FS0Q0LU43UFotVFpZVw--","MzhYOS0zMFNFLVVTUUItNkVTSQ--"],
-        gb10:[1750,4150,"VjZJQS1DUkZKLVpMQUEtWVNRTQ--","VU84Mi1BVEdSLUpKWkQtMVZKSg--","MERZSC1ZQUJRLVpSNjEtS09VRQ--"],
+        gb10:[1750,4150,"VjZJQS1DUkZKLVpMQUEtWVNRTQ--","VU84Mi1BVEdSLUpKWkQtMVZKSg--",""],
         gb15:[1700,4250,"RlpWRC1YSklCLVpOSk8tTVpEVg--","QU9XUS1GQUpQLUJNN0ItRVlYQw--","SzlGVC03OVdZLUVVVzYtWUJQTQ--"],
         gb20:[2800,6000,"RUxKVi1TT0tGLVlLOE0tRE9HQQ--","OUlOMi1GNzVTLVVQUE4tVTZEVQ--","MU0zMy0wSTNILVlXREktVk84Vw--"]}},
     {name:"0のつく日・スーパーSALEラスト 30時間限定クーポン", short:"ラスト30時間", d:"12/9 20:00〜", from:"2026-12-09T20:00", to:"2026-12-11T01:59", tags:["1個用・2個用は先着150名様"],
      c:{pm08:[1150,2700,"NE1BTi1aWE9RLU1SMEEtRjVYVA--","TlJaTy1SNFJFLUZFS1UtS1lLVw--","WlZOTC0zVVFFLVFNVUQtUkJRQw--"],
-        gb10:[1800,4200,"WlVRUy00VFVLLVRVTkgtRTE4SQ--","M1RNQS0xTFdZLVNLQ1gtU0ZJRA--","MzlCSC1LQzJTLUVUOEktMllNVw--"],
+        gb10:[1800,4200,"WlVRUy00VFVLLVRVTkgtRTE4SQ--","M1RNQS0xTFdZLVNLQ1gtU0ZJRA--",""],
         gb15:[1750,4300,"UldXUS0yVkdLLUtZMzgtSUFaUA--","VFRIRC1IRk1MLUVSSlctV0wySg--","QzJPMC1BS0pXLVJZQVEtRDdMWg--"],
         gb20:[2850,6100,"MjNIWC1WUlhKLTJaNEQtSEVHRA--","Tko4QS0xT1JLLUxDUU0tRk5CSA--","VEZFVi1NTUxLLVk2SFktRkhKSQ--"]}}
   ];
@@ -803,7 +800,7 @@ svg.ico{display:block}
     {href:"#entry", name:"エントリーでポイント<em>10</em>倍"},
     {href:"#candy", name:"15+を<em>3</em>個でキャンディー"},
     {href:"#daily", name:"スーパーSALEクーポン"},
-    {href:"#fuku",  name:"食べ比べ・アウトレット"},
+    {href:"#fuku",  name:"アウトレット"},
     {href:"#teiki", name:"定期便 さらに<em>5</em>%OFF"}
   ];
   /* ========================== */
@@ -904,7 +901,7 @@ svg.ico{display:block}
       return '<div class="ci"><div class="ci-h"><a href="https://item.rakuten.co.jp/manuka/' + id + '/"><img src="img/' + id + '.jpg" alt="' + it.line + ' ' + it.umf + '" loading="lazy"></a>' +
         '<div><p class="nm"><b>' + it.umf + '</b>' + it.line + ' ' + it.mgo + '</p><p class="rg">通常 ' + yen(it.price) + '円</p>' + (s === "soon" ? '<p class="use">' + md(r.from) + ' ' + hm(r.from) + 'から使えます</p>' : "") + '</div></div>' +
         '<div class="buys">' + buyBox(r, s, 1, c[0], c[2], it) + buyBox(r, s, 2, c[1], c[3], it) + '</div>' +
-        '<a class="mt" href="#matome">3個以上ならまとめ買いクーポンで <b>' + it.rate + '%OFF</b>（1個あたり約' + yen(m.per) + '円）</a></div>';
+        (it.rate ? '<a class="mt" href="#matome">3個以上ならまとめ買いクーポンで <b>' + it.rate + '%OFF</b>（1個あたり約' + yen(m.per) + '円）</a>' : "") + '</div>';
     }).join("");
     $("[data-rinfo]").innerHTML = html + '</div>';
   }
@@ -918,13 +915,13 @@ svg.ico{display:block}
   }
   function renderMatome(){
     var lr = liveRound();
-    $("[data-matome]").innerHTML = IDS.map(function(id){
+    $("[data-matome]").innerHTML = IDS.filter(function(id){ return ITEMS[id].rate; }).map(function(id){
       var it = ITEMS[id], m = matome(it);
       return '<div class="mc"><img src="img/' + id + '.jpg" alt="" loading="lazy"><span class="u">' + it.umf + '</span><span class="q">3個以上で</span>' +
         '<span class="off"><b>' + it.rate + '</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span>' +
-        '<p class="pr">3個で<b>' + yen(m.total) + '</b>円<br>1個 約' + yen(m.per) + '円</p><span class="sp"></span>' +
+        '<p class="pr"><span class="t3">3個で<b>' + yen(m.total) + '</b>円<br></span>1個 約' + yen(m.per) + '円</p><span class="sp"></span>' +
         (lr && st(lr) === "soon" ? '<p class="use">' + md(lr.from) + ' ' + hm(lr.from) + 'から使えます</p>' : "") +
-        (lr ? '<a class="btn" href="' + CG + lr.c[id][4] + '&rt=">クーポン獲得</a>' : '<a class="btn dis">準備中</a>') + '</div>';
+        (lr ? '<a class="btn" href="' + CG + lr.c[id][4] + '&rt=">獲得する</a>' : '<a class="btn dis">準備中</a>') + '</div>';
     }).join("");
   }
   function renderTeiki(){
