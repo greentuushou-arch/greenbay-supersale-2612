@@ -348,8 +348,9 @@ svg.ico{display:block}
 .tticket:hover{transform:translateY(-2px)}
 .tticket .what{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;padding:10px 12px;font-weight:900;font-size:min(5vw,22px);white-space:nowrap}
 .tticket .what .wk{width:22px;height:29px;flex:none}
-.tticket .body{display:block;padding:12px 10px 0;line-height:1}
-.tticket .body .off{font-size:min(30vw,150px)}
+.tticket .body{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 10px 0;line-height:1}
+.tticket .body .sr{font-weight:900;font-size:min(8vw,40px);color:var(--ink)}
+.tticket .body .off{font-size:min(26vw,140px)}
 .tticket .perf{position:relative;display:block;height:26px;margin-top:6px}
 .tticket .perf::before{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:2px dashed var(--sun)}
 .tticket .perf i{position:absolute;top:0;width:26px;height:26px;border-radius:50%;background:var(--leaf)}
@@ -369,12 +370,13 @@ svg.ico{display:block}
 .tc:hover{transform:translateY(-2px)}
 .tc img{width:100%;aspect-ratio:1/1;border-radius:10px}
 .tc .bd{display:block}
+.tc .nr{display:block;font-size:14px;font-weight:700;color:var(--sub)}
 .tc .u{display:block;font-family:var(--en);font-weight:700;font-size:24px;color:var(--red);line-height:1.1}
 .tc .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
 .tc .c{display:flex;flex-direction:column;align-items:center;background:var(--sand);border-radius:8px;padding:4px 2px;line-height:1.25}
 .tc .c i{font-style:normal;font-size:14px;font-weight:700;color:var(--leaf)}
-.tc .c s{font-size:14px;color:var(--sub)}
-.tc .c b{font-family:var(--en);font-weight:600;font-size:min(4.6vw,20px);color:var(--red);white-space:nowrap}
+.tc .c s{font-size:14px;color:var(--sub);white-space:nowrap;letter-spacing:0}
+.tc .c b{letter-spacing:0;font-family:var(--en);font-weight:600;font-size:min(4.2vw,20px);color:var(--red);white-space:nowrap}
 .tc .c b u{text-decoration:none;font-family:var(--jp);font-weight:900;font-size:.6em}
 .side .tag a.tk{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:12px;background:#fff;color:var(--leaf);border-radius:14px;box-shadow:0 0 0 3px #00a051;padding:8px 6px;line-height:1.35;text-align:left}
 .side .tag a.tk .wk{width:26px;height:34px;flex:none}
@@ -508,6 +510,9 @@ svg.ico{display:block}
 }
 
 @media (max-width:599px){
+  .tc{grid-template-columns:84px 1fr;gap:8px;padding:8px}
+  .tc .cs{gap:3px}
+  .tc .c{padding:4px 0}
   .ci-h{grid-template-columns:96px 1fr;gap:10px}
   .ci-h .nm{font-size:15px}
   .ci-h .nm b{font-size:26px}
@@ -544,7 +549,7 @@ svg.ico{display:block}
   </div>
 </div>
 <div class="side r">
-  <div class="tag"><span class="sst">12/1〜1/1</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">スーパーSALEのクーポン<br>1個から最大<b>2,900</b>円OFF</a><a class="tk" href="#teiki"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span><small>はじめての方へ</small>定期便 初回<b>5</b>%OFF</span></a></div>
+  <div class="tag"><span class="sst">12/1〜1/1</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">スーパーSALEのクーポン<br>1個から最大<b>2,900</b>円OFF</a><a class="tk" href="#teiki"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span><small>はじめての方へ</small>定期便 さらに<b>5</b>%OFF</span></a></div>
 </div>
 
 <div class="sky" data-snow="1200" aria-hidden="true"></div>
@@ -676,30 +681,30 @@ svg.ico{display:block}
       <span class="sspill rv">スーパーSALE期間 12/4〜12/11</span>
       <p class="tk-new rv"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span><small>はじめての方へ</small>新規 定期購入キャンペーン</span></p>
       <h2 class="h2 rv nw">定期購入<em>はじめませんか</em></h2>
-      <p class="tk-big rv"><span>はじめての定期便</span><span><em>初回お届け分</em>が</span></p>
+      <p class="tk-big rv"><span>おトクな定期価格から</span><span><em>初回お届け分</em>は</span></p>
 
       <a class="tticket rv" data-teiki href="#">
-        <span class="what"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span>新規 定期購入 初回お届け分</span></span>
-        <span class="body"><span class="off"><b>5</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></span>
+        <span class="what"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span>定期価格から 初回お届け分</span></span>
+        <span class="body"><span class="sr">さらに</span><span class="off"><b>5</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></span>
         <span class="perf"><i></i><i></i></span>
         <span class="use" data-teiki-n></span>
         <span class="get" data-teiki-l>クーポンを獲得する</span>
       </a>
 
       <div class="tk-items rv">
-        <h3>初回5%OFFになる定期購入</h3>
-        <p class="tk-lg">上＝定期価格／下＝初回5%OFFの価格</p>
+        <h3>初回さらに5%OFFになる定期購入</h3>
+        <p class="tk-lg">上＝定期価格／下＝初回(さらに5%OFF)の価格</p>
         <a class="tc" href="https://item.rakuten.co.jp/manuka/gb10/">
           <img src="img/gb10.jpg" alt="プレミアムマヌカハニー UMF10+" loading="lazy">
-          <span class="bd"><span class="u">UMF10+</span><span class="cs"><span class="c"><i>1個</i><s>2,800円</s><b>2,660<u>円</u></b></span><span class="c"><i>2個</i><s>5,400円</s><b>5,130<u>円</u></b></span><span class="c"><i>3個</i><s>7,800円</s><b>7,410<u>円</u></b></span></span></span>
+          <span class="bd"><span class="u">UMF10+</span><span class="nr">通常価格 1個 4,930円</span><span class="cs"><span class="c"><i>1個</i><s>2,800円</s><b>2,660<u>円</u></b></span><span class="c"><i>2個</i><s>5,400円</s><b>5,130<u>円</u></b></span><span class="c"><i>3個</i><s>7,800円</s><b>7,410<u>円</u></b></span></span></span>
         </a>
         <a class="tc" href="https://item.rakuten.co.jp/manuka/gb15/">
           <img src="img/gb15.jpg" alt="プレミアムマヌカハニー UMF15+" loading="lazy">
-          <span class="bd"><span class="u">UMF15+</span><span class="cs"><span class="c"><i>1個</i><s>3,770円</s><b>3,582<u>円</u></b></span><span class="c"><i>2個</i><s>7,340円</s><b>6,973<u>円</u></b></span><span class="c"><i>3個</i><s>10,500円</s><b>9,975<u>円</u></b></span></span></span>
+          <span class="bd"><span class="u">UMF15+</span><span class="nr">通常価格 1個 5,980円</span><span class="cs"><span class="c"><i>1個</i><s>3,770円</s><b>3,582<u>円</u></b></span><span class="c"><i>2個</i><s>7,340円</s><b>6,973<u>円</u></b></span><span class="c"><i>3個</i><s>10,500円</s><b>9,975<u>円</u></b></span></span></span>
         </a>
         <a class="tc" href="https://item.rakuten.co.jp/manuka/gb20/">
           <img src="img/gb20.jpg" alt="プレミアムマヌカハニー UMF20+" loading="lazy">
-          <span class="bd"><span class="u">UMF20+</span><span class="cs"><span class="c"><i>1個</i><s>6,220円</s><b>5,909<u>円</u></b></span><span class="c"><i>2個</i><s>12,200円</s><b>11,590<u>円</u></b></span><span class="c"><i>3個</i><s>18,000円</s><b>17,100<u>円</u></b></span></span></span>
+          <span class="bd"><span class="u">UMF20+</span><span class="nr">通常価格 1個 9,480円</span><span class="cs"><span class="c"><i>1個</i><s>6,220円</s><b>5,909<u>円</u></b></span><span class="c"><i>2個</i><s>12,200円</s><b>11,590<u>円</u></b></span><span class="c"><i>3個</i><s>18,000円</s><b>17,100<u>円</u></b></span></span></span>
         </a>
       </div>
       <div class="note">
@@ -799,7 +804,7 @@ svg.ico{display:block}
     {href:"#candy", name:"15+を<em>3</em>個でキャンディー"},
     {href:"#daily", name:"スーパーSALEクーポン"},
     {href:"#fuku",  name:"食べ比べ・アウトレット"},
-    {href:"#teiki", name:"定期購入の初回<em>5</em>%OFF"}
+    {href:"#teiki", name:"定期便 さらに<em>5</em>%OFF"}
   ];
   /* ========================== */
 
