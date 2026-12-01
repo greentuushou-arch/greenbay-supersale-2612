@@ -334,6 +334,53 @@ svg.ico{display:block}
 .fv-entry .fv-cd{margin-top:4px}
 .buy .use,.mc .use{font-size:14px;font-weight:700;color:var(--leaf);margin-bottom:4px;white-space:nowrap}
 .teiki .use{font-size:15px;font-weight:700;color:var(--sun);margin-top:8px}
+
+/* ===== 定期購入(はじめての方へ) ===== */
+.teiki .note{color:#fff}
+.tk-new{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 0;max-width:440px;padding:10px 18px;background:#fff;color:var(--leaf);border-radius:14px;box-shadow:0 0 0 3px #00a051}
+.tk-new .wk{width:34px;height:44px;flex:none}
+.tk-new span{font-size:min(5.4vw,26px);white-space:nowrap;font-weight:900;line-height:1.25;text-align:left}
+.tk-new small{display:block;font-size:15px;color:var(--sub)}
+.teiki .h2{margin-top:14px}
+.tk-big{display:flex;justify-content:center;flex-wrap:wrap;gap:0 .4em;margin-top:8px;font-weight:900;font-size:min(6vw,30px);line-height:1.4}
+.tk-big em{font-style:normal;color:var(--sun)}
+.tticket{position:relative;display:block;margin:18px auto 0;max-width:520px;background:#fff;color:var(--red);border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px var(--sun),0 12px 30px rgba(0,0,0,.25);transition:transform .2s}
+.tticket:hover{transform:translateY(-2px)}
+.tticket .what{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;padding:10px 12px;font-weight:900;font-size:min(5vw,22px);white-space:nowrap}
+.tticket .what .wk{width:22px;height:29px;flex:none}
+.tticket .body{display:block;padding:12px 10px 0;line-height:1}
+.tticket .body .off{font-size:min(30vw,150px)}
+.tticket .perf{position:relative;display:block;height:26px;margin-top:6px}
+.tticket .perf::before{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:2px dashed var(--sun)}
+.tticket .perf i{position:absolute;top:0;width:26px;height:26px;border-radius:50%;background:var(--leaf)}
+.tticket .perf i:first-child{left:-13px}
+.tticket .perf i:last-child{right:-13px}
+.tticket .use{display:block;font-size:15px;font-weight:700;color:var(--leaf)}
+.tticket .use:empty{display:none}
+.tticket .get{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 16px 16px;padding:15px 12px;background:var(--sun);color:var(--ink);border-radius:999px;font-weight:900;font-size:min(5vw,20px);box-shadow:0 5px 0 #c99a1e}
+.tticket .get::after{content:"";width:8px;height:8px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:rotate(45deg)}
+.tticket.dis{pointer-events:none}
+.tticket.dis .get{background:#cdbfae;color:#fff;box-shadow:none}
+.tticket.dis .get::after{display:none}
+.tk-items{margin-top:24px}
+.tk-items h3{font-weight:900;font-size:min(5.6vw,24px);color:var(--sun)}
+.tk-lg{font-size:14px;color:#e3ecd9;margin-top:2px}
+.tc{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;margin-top:10px;background:#fff;color:var(--ink);border-radius:14px;padding:10px;transition:transform .2s}
+.tc:hover{transform:translateY(-2px)}
+.tc img{width:100%;aspect-ratio:1/1;border-radius:10px}
+.tc .bd{display:block}
+.tc .u{display:block;font-family:var(--en);font-weight:700;font-size:24px;color:var(--red);line-height:1.1}
+.tc .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.tc .c{display:flex;flex-direction:column;align-items:center;background:var(--sand);border-radius:8px;padding:4px 2px;line-height:1.25}
+.tc .c i{font-style:normal;font-size:14px;font-weight:700;color:var(--leaf)}
+.tc .c s{font-size:14px;color:var(--sub)}
+.tc .c b{font-family:var(--en);font-weight:600;font-size:min(4.6vw,20px);color:var(--red);white-space:nowrap}
+.tc .c b u{text-decoration:none;font-family:var(--jp);font-weight:900;font-size:.6em}
+.side .tag a.tk{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:12px;background:#fff;color:var(--leaf);border-radius:14px;box-shadow:0 0 0 3px #00a051;padding:8px 6px;line-height:1.35;text-align:left}
+.side .tag a.tk .wk{width:26px;height:34px;flex:none}
+.side .tag a.tk span{font-size:15px;font-weight:900}
+.side .tag a.tk small{display:block;margin:0;font-size:14px;color:var(--sub)}
+.side .tag a.tk b{color:var(--red);font-family:var(--en);font-size:22px}
 /* ===== 本番データ用 ===== */
 .fv-mat{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 16px 0;padding:10px 12px;border-radius:16px;background:var(--leaf);color:#fff;font-weight:700;font-size:min(4.4vw,19px);white-space:nowrap}
 .fv-mat span{line-height:1.4}
@@ -446,8 +493,8 @@ svg.ico{display:block}
   .side .tag p{font-family:var(--hd);font-weight:900;font-size:28px;line-height:1.3;color:#fff;white-space:nowrap}
   .side .tag small{display:block;font-weight:700;font-size:16px;margin-top:8px}
   .side .tag a{display:block;margin-top:12px;background:#fff;color:var(--red);border-radius:14px;font-weight:700;font-size:16px;padding:10px 0;box-shadow:0 4px 0 var(--red-d)}
-  .side .tag a.dl{color:#fff;background:var(--ink);box-shadow:none;line-height:1.4;padding:10px 0}
-  .side .tag a.dl b{font-family:var(--en);font-size:24px;color:var(--sun);margin:0 2px}
+  .side .tag a.dl{color:#fff;background:var(--ink);box-shadow:none;line-height:1.4;padding:10px 0;letter-spacing:0;white-space:nowrap;font-size:15px}
+  .side .tag a.dl b{font-family:var(--en);font-size:22px;color:var(--sun);margin:0 2px}
   .side .ss-logo{background:#fff;border-radius:18px;padding:16px 14px;box-shadow:0 8px 20px rgba(80,0,10,.3)}
   .side .ss-logo img{width:100%;height:auto}
   .side .ss-alt{display:none;font-weight:900;font-size:30px;line-height:1.15;color:var(--red);white-space:nowrap}
@@ -497,7 +544,7 @@ svg.ico{display:block}
   </div>
 </div>
 <div class="side r">
-  <div class="tag"><span class="sst">12/1〜1/1</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">スーパーSALEのクーポン<br>1個から最大<b>2,900</b>円OFF</a></div>
+  <div class="tag"><span class="sst">12/1〜1/1</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">スーパーSALEのクーポン<br>1個から最大<b>2,900</b>円OFF</a><a class="tk" href="#teiki"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span><small>はじめての方へ</small>定期便 初回<b>5</b>%OFF</span></a></div>
 </div>
 
 <div class="sky" data-snow="1200" aria-hidden="true"></div>
@@ -623,26 +670,41 @@ svg.ico{display:block}
     </div>
   </section>
 
-  <!-- 定期購入の初回5%OFF -->
+  <!-- 定期購入の初回5%OFF(はじめての方へ) -->
   <section class="sec teiki" id="teiki">
     <div class="inner">
-      <img class="jar rv" src="img/il/jar.png" alt="" loading="lazy">
       <span class="sspill rv">スーパーSALE期間 12/4〜12/11</span>
+      <p class="tk-new rv"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span><small>はじめての方へ</small>新規 定期購入キャンペーン</span></p>
       <h2 class="h2 rv nw">定期購入<em>はじめませんか</em></h2>
-      <div class="t5 rv"><span class="k">はじめての定期便<br>初回お届け分が</span><span class="off"><b>5</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></div>
-      <table class="ttb rv">
-        <thead><tr><th></th><th>1個</th><th>2個</th><th>3個</th></tr></thead>
-        <tbody>
-          <tr><th>10+</th><td><s>2,800円</s><b>2,660円</b></td><td><s>5,400円</s><b>5,130円</b></td><td><s>7,800円</s><b>7,410円</b></td></tr>
-          <tr><th>15+</th><td><s>3,770円</s><b>3,582円</b></td><td><s>7,340円</s><b>6,973円</b></td><td><s>10,500円</s><b>9,975円</b></td></tr>
-          <tr><th>20+</th><td><s>6,220円</s><b>5,909円</b></td><td><s>12,200円</s><b>11,590円</b></td><td><s>18,000円</s><b>17,100円</b></td></tr>
-        </tbody>
-      </table>
-      <p class="ttb-n">上段＝定期価格／下段＝初回5%OFF</p>
-      <a class="btn sn rv" data-teiki href="#">初回5%OFFクーポンを獲得する</a>
-      <p class="use" data-teiki-n></p>
+      <p class="tk-big rv"><span>はじめての定期便</span><span><em>初回お届け分</em>が</span></p>
+
+      <a class="tticket rv" data-teiki href="#">
+        <span class="what"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span>新規 定期購入 初回お届け分</span></span>
+        <span class="body"><span class="off"><b>5</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></span>
+        <span class="perf"><i></i><i></i></span>
+        <span class="use" data-teiki-n></span>
+        <span class="get" data-teiki-l>クーポンを獲得する</span>
+      </a>
+
+      <div class="tk-items rv">
+        <h3>初回5%OFFになる定期購入</h3>
+        <p class="tk-lg">上＝定期価格／下＝初回5%OFFの価格</p>
+        <a class="tc" href="https://item.rakuten.co.jp/manuka/gb10/">
+          <img src="img/gb10.jpg" alt="プレミアムマヌカハニー UMF10+" loading="lazy">
+          <span class="bd"><span class="u">UMF10+</span><span class="cs"><span class="c"><i>1個</i><s>2,800円</s><b>2,660<u>円</u></b></span><span class="c"><i>2個</i><s>5,400円</s><b>5,130<u>円</u></b></span><span class="c"><i>3個</i><s>7,800円</s><b>7,410<u>円</u></b></span></span></span>
+        </a>
+        <a class="tc" href="https://item.rakuten.co.jp/manuka/gb15/">
+          <img src="img/gb15.jpg" alt="プレミアムマヌカハニー UMF15+" loading="lazy">
+          <span class="bd"><span class="u">UMF15+</span><span class="cs"><span class="c"><i>1個</i><s>3,770円</s><b>3,582<u>円</u></b></span><span class="c"><i>2個</i><s>7,340円</s><b>6,973<u>円</u></b></span><span class="c"><i>3個</i><s>10,500円</s><b>9,975<u>円</u></b></span></span></span>
+        </a>
+        <a class="tc" href="https://item.rakuten.co.jp/manuka/gb20/">
+          <img src="img/gb20.jpg" alt="プレミアムマヌカハニー UMF20+" loading="lazy">
+          <span class="bd"><span class="u">UMF20+</span><span class="cs"><span class="c"><i>1個</i><s>6,220円</s><b>5,909<u>円</u></b></span><span class="c"><i>2個</i><s>12,200円</s><b>11,590<u>円</u></b></span><span class="c"><i>3個</i><s>18,000円</s><b>17,100<u>円</u></b></span></span></span>
+        </a>
+      </div>
       <div class="note">
-        <p>※定期購入の初回お届け分のみ5%OFFです。2回目以降は通常の定期価格です。他のクーポンとの併用はできません。</p>
+        <p>※商品ページで「定期購入」を選んでお申し込みください。クーポンは定期購入の初回お届け分のみ使えます。2回目以降は通常の定期価格でお届けします。</p>
+        <p>※他のクーポンとの併用はできません。</p>
         <p>※10+は入荷の遅れで在庫が少ないため、在庫しだいで内容を変えることがあります。</p>
       </div>
     </div>
@@ -770,6 +832,7 @@ svg.ico{display:block}
     '<symbol id="cluster" viewBox="-60 -60 120 120"><use href="#leaf" x="-60" y="10" width="60" height="24" transform="rotate(-20)"/><use href="#leaf" x="0" y="-30" width="60" height="24" transform="rotate(25)"/><use href="#leaf" x="-30" y="26" width="56" height="22" transform="rotate(70)"/>' +
       '<use href="#flower" x="-50" y="-50" width="78" height="78"/><use href="#flower" x="-14" y="-20" width="64" height="64"/><use href="#flower" x="-46" y="0" width="52" height="52"/></symbol>' +
     '<symbol id="bee" viewBox="0 0 40 32"><g class="wg"><ellipse cx="17" cy="8" rx="8" ry="6" fill="#fff" opacity=".85"/><ellipse cx="25" cy="9" rx="6" ry="5" fill="#fff" opacity=".7"/></g><ellipse cx="20" cy="19" rx="13" ry="9" fill="#ffc21a"/><path d="M15 11v16M21 10v18M27 12v14" stroke="#2b1a12" stroke-width="3"/><circle cx="33" cy="18" r="5" fill="#2b1a12"/></symbol>';
+  defs += '<symbol id="wakaba" viewBox="0 0 40 52"><path d="M20 14 2 2v34l18 14z" fill="#ffd400" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 14 38 2v34L20 50z" fill="#00a051" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></symbol>';
   document.getElementById("defs").innerHTML = defs;
 
   // ---- エントリー ----
@@ -862,8 +925,9 @@ svg.ico{display:block}
   function renderTeiki(){
     var t = now(), a = $("[data-teiki]");
     var n = $("[data-teiki-n]");
-    if (t <= TEIKI_E) { a.href = CG + TEIKI_KEY + "&rt="; a.className = "btn sn"; a.textContent = "初回5%OFFクーポンを獲得する"; n.textContent = t < TEIKI_S ? "12/4(金)20:00から使えます" : ""; }
-    else { a.removeAttribute("href"); a.className = "btn dis"; a.textContent = "終了しました"; n.textContent = ""; }
+    var l = $("[data-teiki-l]");
+    if (t <= TEIKI_E) { a.href = CG + TEIKI_KEY + "&rt="; a.classList.remove("dis"); l.textContent = "クーポンを獲得する"; n.textContent = t < TEIKI_S ? "12/4(金)20:00から使えます" : ""; }
+    else { a.removeAttribute("href"); a.classList.add("dis"); l.textContent = "終了しました"; n.textContent = ""; }
   }
 
   function tick(){
