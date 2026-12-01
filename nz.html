@@ -433,6 +433,15 @@ svg.ico{display:block}
 .tk-big{flex-direction:column;align-items:center}
 .tk-big span{white-space:nowrap}
 .tk-big .l2{display:flex;flex-wrap:wrap;justify-content:center}
+/* キャンディーの期間 */
+.cd-date{margin:14px auto 0;max-width:560px;background:var(--red);color:#fff;border-radius:18px;padding:12px 10px 14px}
+.cd-date .lim{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;font-size:min(5.4vw,24px);border-radius:999px;padding:2px 20px;line-height:1.4}
+.cd-date .dt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-family:var(--en);font-weight:600;font-size:min(8.4vw,42px);line-height:1.15;white-space:nowrap}
+.cd-date .dt i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;margin:0 .3em 0 .2em;border-radius:50%;background:#fff;color:var(--red);font-family:var(--jp);font-weight:700;font-size:max(.42em,14px);vertical-align:.2em}
+.cd-date .ar{width:24px;height:2px;background:#fff;position:relative}
+.cd-date .ar:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid #fff;border-right:0}
+.cd-date .ord{margin-top:4px;font-weight:700;font-size:min(5.4vw,24px)}
+@media (max-width:599px){.cd-date .ar{transform:rotate(90deg);width:18px;margin:2px 0}.cd-date .dt{flex-direction:column}}
 /* ===== 本番データ用 ===== */
 .fv-mat{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 16px 0;padding:10px 12px;border-radius:16px;background:var(--leaf);color:#fff;font-weight:700;font-size:min(4.4vw,19px);white-space:nowrap}
 .fv-mat span{line-height:1.4}
@@ -654,6 +663,11 @@ svg.ico{display:block}
     <div class="inner">
       <span class="sspill rv">冬の毎日習慣 応援キャンペーン</span>
       <h2 class="h2 rv"><em>UMF15+</em>を3個買うと<br>キャンディーをプレゼント</h2>
+      <div class="cd-date rv">
+        <p class="lim">この期間限定!</p>
+        <p class="dt"><span class="d">12.3<i>木</i>0:00</span><span class="ar"></span><span class="d">12.15<i>火</i>23:59</span></p>
+        <p class="ord">のご注文分</p>
+      </div>
       <div class="cd-vis rv">
         <a class="three" href="https://item.rakuten.co.jp/manuka/gb15/"><div class="im"><img src="img/gb15.jpg" alt="" loading="lazy"><img src="img/gb15.jpg" alt="" loading="lazy"><img src="img/gb15.jpg" alt="プレミアムマヌカハニー UMF15+" loading="lazy"></div><p class="nw">15+を<b>3</b>個で</p></a>
         <span class="pl">+</span>
@@ -670,7 +684,7 @@ svg.ico{display:block}
       <a class="cd-link" href="https://item.rakuten.co.jp/manuka/c016/">プレゼントのキャンディーを見る</a>
       <div class="note">
         <p>※対象はUMF15+のみです（10+は入荷の遅れで在庫が少ないため対象外）。</p>
-        <p>※スーパーSALE期間中のご注文が対象です。</p>
+        <p>※12/3(木)0:00〜12/15(火)23:59のご注文が対象です。</p>
       </div>
     </div>
   </section>
