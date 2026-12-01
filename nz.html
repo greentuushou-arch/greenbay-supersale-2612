@@ -423,6 +423,16 @@ svg.ico{display:block}
 .tticket .body .off>b{line-height:.74}
 .tticket .body .off__u{margin-left:.1em;gap:.04em}
 .tticket .get{font-weight:700}
+
+/* 定期: 初回のみ20%〜最大41%OFF → スーパーSALE中はさらに ＋ クーポン */
+.tk-big em{font-style:normal;color:var(--sun)}
+.tk-sale{margin-top:18px;font-weight:700;font-size:min(6.4vw,30px);line-height:1.3}
+.tk-plus{margin:2px 0 -6px;font-weight:700;font-size:min(10vw,48px);line-height:1;color:var(--sun)}
+.tticket .body{padding:16px 10px 4px}
+.tticket .body .off{font-size:min(30vw,150px)}
+.tk-big{flex-direction:column;align-items:center}
+.tk-big span{white-space:nowrap}
+.tk-big .l2{display:flex;flex-wrap:wrap;justify-content:center}
 /* ===== 本番データ用 ===== */
 .fv-mat{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 16px 0;padding:10px 12px;border-radius:16px;background:var(--leaf);color:#fff;font-weight:700;font-size:min(4.4vw,19px);white-space:nowrap}
 .fv-mat span{line-height:1.4}
@@ -717,23 +727,12 @@ svg.ico{display:block}
       <span class="sspill rv">スーパーSALE期間 12/4〜12/11</span>
       <p class="tk-new rv"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span><small>はじめての方へ</small>新規 定期購入キャンペーン</span></p>
       <h2 class="h2 rv nw">定期購入<em>はじめませんか</em></h2>
-      <p class="tk-big rv"><span>定期価格は通常価格から</span><span><em>最大47%OFF</em></span></p>
-      <div class="tk-flow rv">
-        <p class="ex">UMF10+を3個の場合</p>
-        <div class="flw">
-          <p class="s x"><span>通常価格</span><b>14,790<small>円</small></b></p>
-          <i class="ar" aria-hidden="true"></i>
-          <p class="s"><span>定期価格<br>47%OFF</span><b>7,800<small>円</small></b></p>
-          <i class="ar" aria-hidden="true"></i>
-          <p class="s end"><span>初回は<br>さらに5%OFF</span><b>7,410<small>円</small></b></p>
-        </div>
-        <p class="half">通常価格の<em>ほぼ半額</em>からスタート</p>
-      </div>
-      <p class="tk-flow-note rv">※定期価格の割引率は商品・個数で変わります（10+は約43〜47%、15+は約36〜41%、20+は約34〜36%OFF）。</p>
-
+      <p class="tk-big rv"><span>定期購入は初回のみ</span><span class="l2"><span><em>34%〜最大47%OFF</em>で</span><span>スタート可能</span></span></p>
+      <p class="tk-sale rv">スーパーSALE中はさらに</p>
+      <p class="tk-plus rv" aria-hidden="true">＋</p>
       <a class="tticket rv" data-teiki href="#">
-        <span class="what"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span>初回お届け分は</span></span>
-        <span class="body"><span class="sr">さらに</span><span class="off"><b>5</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></span>
+        <span class="what"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span>定期購入 初回お届け分</span></span>
+        <span class="body"><span class="off"><b>5</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></span>
         <span class="perf"><i></i><i></i></span>
         <span class="use" data-teiki-n></span>
         <span class="get" data-teiki-l>クーポンを獲得する</span>
@@ -744,15 +743,15 @@ svg.ico{display:block}
         <p class="tk-lg">上＝定期価格／下＝初回(さらに5%OFF)の価格</p>
         <a class="tc" href="https://item.rakuten.co.jp/manuka/gb10/">
           <img src="img/gb10.jpg" alt="プレミアムマヌカハニー UMF10+" loading="lazy">
-          <span class="bd"><span class="u">UMF10+</span><span class="nr">通常価格 1個 4,930円</span><span class="rt2">定期価格は約43〜47%OFF</span><span class="cs"><span class="c"><i>1個</i><s>2,800円</s><b>2,660<u>円</u></b></span><span class="c"><i>2個</i><s>5,400円</s><b>5,130<u>円</u></b></span><span class="c"><i>3個</i><s>7,800円</s><b>7,410<u>円</u></b></span></span></span>
+          <span class="bd"><span class="u">UMF10+</span><span class="nr">通常価格 1個 4,930円</span><span class="cs"><span class="c"><i>1個</i><s>2,800円</s><b>2,660<u>円</u></b></span><span class="c"><i>2個</i><s>5,400円</s><b>5,130<u>円</u></b></span><span class="c"><i>3個</i><s>7,800円</s><b>7,410<u>円</u></b></span></span></span>
         </a>
         <a class="tc" href="https://item.rakuten.co.jp/manuka/gb15/">
           <img src="img/gb15.jpg" alt="プレミアムマヌカハニー UMF15+" loading="lazy">
-          <span class="bd"><span class="u">UMF15+</span><span class="nr">通常価格 1個 5,980円</span><span class="rt2">定期価格は約36〜41%OFF</span><span class="cs"><span class="c"><i>1個</i><s>3,770円</s><b>3,582<u>円</u></b></span><span class="c"><i>2個</i><s>7,340円</s><b>6,973<u>円</u></b></span><span class="c"><i>3個</i><s>10,500円</s><b>9,975<u>円</u></b></span></span></span>
+          <span class="bd"><span class="u">UMF15+</span><span class="nr">通常価格 1個 5,980円</span><span class="cs"><span class="c"><i>1個</i><s>3,770円</s><b>3,582<u>円</u></b></span><span class="c"><i>2個</i><s>7,340円</s><b>6,973<u>円</u></b></span><span class="c"><i>3個</i><s>10,500円</s><b>9,975<u>円</u></b></span></span></span>
         </a>
         <a class="tc" href="https://item.rakuten.co.jp/manuka/gb20/">
           <img src="img/gb20.jpg" alt="プレミアムマヌカハニー UMF20+" loading="lazy">
-          <span class="bd"><span class="u">UMF20+</span><span class="nr">通常価格 1個 9,480円</span><span class="rt2">定期価格は約34〜36%OFF</span><span class="cs"><span class="c"><i>1個</i><s>6,220円</s><b>5,909<u>円</u></b></span><span class="c"><i>2個</i><s>12,200円</s><b>11,590<u>円</u></b></span><span class="c"><i>3個</i><s>18,000円</s><b>17,100<u>円</u></b></span></span></span>
+          <span class="bd"><span class="u">UMF20+</span><span class="nr">通常価格 1個 9,480円</span><span class="cs"><span class="c"><i>1個</i><s>6,220円</s><b>5,909<u>円</u></b></span><span class="c"><i>2個</i><s>12,200円</s><b>11,590<u>円</u></b></span><span class="c"><i>3個</i><s>18,000円</s><b>17,100<u>円</u></b></span></span></span>
         </a>
       </div>
       <div class="note">
