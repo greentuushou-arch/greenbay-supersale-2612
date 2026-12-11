@@ -628,7 +628,7 @@ svg.ico{display:block}
   </div>
 </div>
 <div class="side r">
-  <div class="tag"><span class="sst">12/1〜1/1</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">12月のクーポン<br>1個から最大<b data-max1>2,900</b>円OFF</a><a class="tk" href="#teiki"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span><small>はじめての方へ</small>定期便 最大<b>47</b>%OFF</span></a></div>
+  <div class="tag"><span class="sst">12/1〜1/1</span><p>ポイント10倍</p><small>エントリーで全品</small><a href="#" data-entry>エントリーする</a><a class="dl" href="#daily">只今のお得なクーポン<br>1個から最大<b data-max1>2,900</b>円OFF</a><a class="tk" href="#teiki"><svg class="wk" viewBox="0 0 40 52" aria-hidden="true"><use href="#wakaba"/></svg><span><small>はじめての方へ</small>定期便 最大<b>47</b>%OFF</span></a></div>
 </div>
 
 <div class="sky" data-snow="1200" aria-hidden="true"></div>
@@ -696,16 +696,11 @@ svg.ico{display:block}
     </div>
   </section>
 
-  <!-- 12月のクーポン(期間ごとに自動で切り替え) -->
+  <!-- 只今のお得なクーポン(いま使える回だけ) -->
   <section class="sec daily" id="daily">
     <div class="inner">
-      <span class="sspill rv">期間ごとに自動で切り替わります</span>
-      <h2 class="h2 rv"><em>12月のクーポン</em></h2>
-      <p class="lead rv">1個から使えるクーポンを配布中</p>
-      <div class="sched rv">
-        <p class="sched-h">クーポンの予定</p>
-        <div class="sched-g" data-sched></div>
-      </div>
+      <h2 class="h2 rv nw">只今の<em>お得なクーポン</em></h2>
+      <p class="lead rv">1個から使えます</p>
       <div class="dinfo" data-rinfo></div>
 
       <div class="mat" id="matome">
@@ -819,7 +814,7 @@ svg.ico{display:block}
   var MENU = [
     {href:"#entry", name:"エントリーでポイント<em>10</em>倍"},
     {href:"#candy", name:"15+を<em>3</em>個でキャンディー", until:"2026-12-15T23:59"},
-    {href:"#daily", name:"1個から使えるクーポン"},
+    {href:"#daily", name:"只今のお得なクーポン"},
     {href:"#matome", name:"まとめ買い 最大<em data-maxrate>40</em>%OFF"},
     {href:"#teiki", name:"定期便 最大<em>47</em>%OFF"}
   ];
@@ -876,96 +871,65 @@ svg.ico{display:block}
     return lbl + ' ' + (d ? '<b>' + d + '</b>日' : '') + '<b>' + pad(h) + '</b>時間<b>' + pad(m) + '</b>分<b>' + pad(s) + '</b>秒';
   }
 
-  // ---- 12月のクーポン(期間ごとに自動切替) ----
+  // ---- 只今のお得なクーポン(いま使える回だけを表示。ほかの回は見せない) ----
   ROUNDS.forEach(function(r){ r.s = T(r.from); r.e = T(r.to) + 59000; });
   var WD = "日月火水木金土";
-  function st(r){ var t = now(); return t < r.s ? "soon" : (t > r.e ? "end" : "live"); }
   function hm(x){ return x.slice(11).replace(/^0/, ""); }
   function md(x){ return (+x.slice(5, 7)) + "/" + (+x.slice(8, 10)); }
   function mdw(x){ return md(x) + '<small>(' + WD.charAt(new Date(x.slice(0, 10) + "T12:00:00+09:00").getDay()) + ')</small>'; }
-  function label(r){ return r.lim ? r.lim + "時間限定" : (r.fest ? "大感謝祭中" : "通常"); }
-  function rname(r){ return r.lim ? r.lim + "時間限定クーポン" : (r.fest ? "楽天大感謝祭中のクーポン" : "12月のクーポン"); }
-  // いま使える回→次に始まる回→最後の回
-  function autoRound(){
-    for (var i = 0; i < ROUNDS.length; i++) if (st(ROUNDS[i]) === "live") return i;
-    for (var j = 0; j < ROUNDS.length; j++) if (st(ROUNDS[j]) === "soon") return j;
-    return ROUNDS.length - 1;
-  }
-  var sel = autoRound(), lastAuto = sel;
-  function renderSched(){
-    var html = ROUNDS.map(function(r, i){
-      var s = st(r);
-      if (s === "end" && i !== sel) return "";
-      var when = s === "live" ? '〜' + mdw(r.to) + ' ' + hm(r.to) : mdw(r.from) + ' ' + hm(r.from) + '〜';
-      return '<button type="button" class="rc ' + s + (i === sel ? " on" : "") + '" data-i="' + i + '">' +
-        '<span class="s">' + (s === "live" ? "いま使える" : (s === "soon" ? "これから" : "終了")) + '</span>' +
-        '<span class="d">' + when + '</span><span class="n' + (r.lim ? " lim" : "") + '">' + label(r) + '</span></button>';
-    }).join("");
-    var box = $("[data-sched]");
-    box.innerHTML = html;
-    box.parentNode.style.display = html ? "" : "none";
-    $$("[data-sched] .rc").forEach(function(b){
-      b.addEventListener("click", function(){ sel = +b.getAttribute("data-i"); renderSched(); renderRound(); });
-    });
-  }
-  function buyBox(s, n, off, key, it){
-    var total = it.price * n - off, ok = s !== "end" && key;
+  function liveIdx(){ var t = now(); for (var i = 0; i < ROUNDS.length; i++) if (t >= ROUNDS[i].s && t <= ROUNDS[i].e) return i; return -1; }
+  var cur = liveIdx();
+  function buyBox(n, off, key, it){
+    var total = it.price * n - off;
     return '<div class="buy"><span class="q">' + n + '個なら</span><span class="off">' + offYen(off) + '</span>' +
       '<p class="pr">' + (n === 1 ? "クーポン利用で" : n + "個で") + '<b>' + yen(total) + '<u>円</u></b></p>' +
       (n === 2 ? '<p class="per">1個あたり' + yen(total / 2) + '円</p>' : "") +
-      '<a class="btn' + (ok ? "" : " dis") + '"' + (ok ? ' href="' + CG + key + '&rt="' : "") + '>' + (s === "end" ? "終了しました" : "クーポン獲得") + '</a></div>';
+      (key ? '<a class="btn" href="' + CG + key + '&rt=">クーポン獲得</a>' : '<a class="btn dis">準備中</a>') + '</div>';
   }
-  function renderRound(){
-    var r = ROUNDS[sel], s = st(r);
-    var head = s === "live" ? "いま使えるクーポン" : (s === "soon" ? "これから始まるクーポン" : "終了したクーポン");
-    var tags = (r.first ? '<span class="r">1個用・2個用は先着' + r.first + '名様</span>' : '<span class="r">枚数制限なし</span>');
-    var html = '<div class="top"><p class="hdl">' + head + '</p><p class="t">' + rname(r) + '</p>' +
-      '<p class="when">' + mdw(r.from) + ' ' + hm(r.from) + '〜' + mdw(r.to) + ' ' + hm(r.to) + '</p>' +
-      '<p class="cdx" data-rcd></p><div class="sub">' + tags + '</div></div><div class="cis">';
+  function matome(price, rate){ var total = price * 3, d = Math.floor(total * rate / 100); return {total: total - d, per: Math.round((total - d) / 3)}; }
+  function renderCoupon(){
+    var sec = $("#daily");
+    if (cur < 0) { sec.style.display = "none"; $$('a[href="#daily"],a[href="#matome"]').forEach(function(a){ var li = a.closest("li") || a; li.style.display = "none"; }); return; }
+    sec.style.display = "";
+    var r = ROUNDS[cur];
+    var html = '<div class="top">' + (r.lim ? '<p class="t">' + r.lim + '時間限定</p>' : "") +
+      '<p class="when">' + mdw(r.to) + ' ' + hm(r.to) + 'まで</p>' +
+      '<p class="cdx" data-rcd></p>' + (r.first ? '<div class="sub"><span class="r">1個用・2個用は先着' + r.first + '名様</span></div>' : "") + '</div><div class="cis">';
     html += IDS.map(function(id){
       var it = ITEMS[id], c = r.c[id];
       if (!c) return "";
       var m = matome(it.price, c[5]);
       return '<div class="ci"><div class="ci-h"><a href="https://item.rakuten.co.jp/manuka/' + id + '/"><img src="img/' + id + '.jpg" alt="' + it.line + ' ' + it.umf + '" loading="lazy"></a>' +
-        '<div><p class="nm"><b>' + it.umf + '</b>' + it.line + ' ' + it.mgo + '</p><p class="rg">通常 ' + yen(it.price) + '円</p>' + (s === "soon" ? '<p class="use">' + md(r.from) + ' ' + hm(r.from) + 'から使えます</p>' : "") + '</div></div>' +
-        '<div class="buys">' + buyBox(s, 1, c[0], c[2], it) + buyBox(s, 2, c[1], c[3], it) + '</div>' +
+        '<div><p class="nm"><b>' + it.umf + '</b>' + it.line + ' ' + it.mgo + '</p><p class="rg">通常 ' + yen(it.price) + '円</p></div></div>' +
+        '<div class="buys">' + buyBox(1, c[0], c[2], it) + buyBox(2, c[1], c[3], it) + '</div>' +
         (c[5] ? '<a class="mt" href="#matome">3個以上ならまとめ買いクーポンで <b>' + c[5] + '%OFF</b>（1個あたり約' + yen(m.per) + '円）</a>' : "") + '</div>';
     }).join("");
     $("[data-rinfo]").innerHTML = html + '</div>';
-  }
-  // ---- まとめ買い(常設)。URLはいま使える回(なければ次の回)のもの ----
-  function matome(price, rate){ var total = price * 3, d = Math.floor(total * rate / 100); return {total: total - d, per: Math.round((total - d) / 3)}; }
-  function renderMatome(){
-    var a = autoRound(), lr = st(ROUNDS[a]) === "end" ? null : ROUNDS[a];
-    var src = lr || ROUNDS[ROUNDS.length - 1];
-    $("[data-matome]").innerHTML = IDS.filter(function(id){ return src.c[id] && src.c[id][5]; }).map(function(id){
-      var it = ITEMS[id], c = src.c[id], m = matome(it.price, c[5]);
+    // まとめ買い(常設)
+    $("[data-matome]").innerHTML = IDS.filter(function(id){ return r.c[id] && r.c[id][5]; }).map(function(id){
+      var it = ITEMS[id], c = r.c[id], m = matome(it.price, c[5]);
       return '<div class="mc"><img src="img/' + id + '.jpg" alt="" loading="lazy"><span class="u">' + it.umf + '</span><span class="q">3個以上で</span>' +
         '<span class="off"><b>' + c[5] + '</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span>' +
         '<p class="pr"><span class="t3">3個で<b>' + yen(m.total) + '</b>円<br></span>1個 約' + yen(m.per) + '円</p><span class="sp"></span>' +
-        (lr && st(lr) === "soon" ? '<p class="use">' + md(lr.from) + ' ' + hm(lr.from) + 'から使えます</p>' : "") +
-        (lr && c[4] ? '<a class="btn" href="' + CG + c[4] + '&rt=">獲得する</a>' : '<a class="btn" href="https://item.rakuten.co.jp/manuka/' + id + '/">商品を見る</a>') + '</div>';
+        (c[4] ? '<a class="btn" href="' + CG + c[4] + '&rt=">獲得する</a>' : '<a class="btn" href="https://item.rakuten.co.jp/manuka/' + id + '/">商品を見る</a>') + '</div>';
     }).join("");
-  }
-  // まだ終わっていない回の「最大」を表示
-  function maxes(){
-    var live = ROUNDS.filter(function(r){ return st(r) !== "end"; });
-    if (!live.length) live = [ROUNDS[ROUNDS.length - 1]];
+    // 「最大」はいまの回から
     var m1 = 0, mr = 0;
-    live.forEach(function(r){ IDS.forEach(function(id){ var c = r.c[id]; if (c) { m1 = Math.max(m1, c[0]); mr = Math.max(mr, c[5]); } }); });
+    IDS.forEach(function(id){ var c = r.c[id]; if (c) { m1 = Math.max(m1, c[0]); mr = Math.max(mr, c[5]); } });
     $$("[data-max1]").forEach(function(el){ el.textContent = yen(m1); });
     $$("[data-maxrate]").forEach(function(el){ el.textContent = mr; });
     MENU.forEach(function(m){ m.name = m.name.replace(/data-maxrate>\d+</, "data-maxrate>" + mr + "<"); });
   }
+  if (cur < 0) MENU = MENU.filter(function(m){ return m.href !== "#daily" && m.href !== "#matome"; });
 
   function tick(){
     $("[data-cd]").innerHTML = cdText(CAMP_START, CAMP_END, "キャンペーンは終了しました");
     var t = now();
-    var rc = $("[data-rcd]"), r = ROUNDS[sel];
-    if (rc) rc.innerHTML = cdText(r.s, r.e, "");
-    // 回が切り替わったら自動で表示を更新(お客様が選んだ回はそのまま)
-    var a = autoRound();
-    if (a !== lastAuto) { if (sel === lastAuto) sel = a; lastAuto = a; renderSched(); renderRound(); renderMatome(); maxes(); }
+    var rc = $("[data-rcd]");
+    if (rc && cur >= 0) rc.innerHTML = cdText(ROUNDS[cur].s, ROUNDS[cur].e, "");
+    // 回が切り替わったら表示を入れ替え
+    var a = liveIdx();
+    if (a !== cur) { cur = a; renderCoupon(); }
     $("[data-lamp]").textContent = t < CAMP_START ? "まもなく開始" : (t <= CAMP_END ? "開催中" : "終了しました");
   }
 
@@ -1028,7 +992,7 @@ svg.ico{display:block}
     box.innerHTML = html;
   });
 
-  renderSched(); renderRound(); renderMatome(); maxes(); tick();
+  renderCoupon(); tick();
   setInterval(tick, 1000);
 })();
 </script>
