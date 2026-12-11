@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#888}iframe{border:0;display:block;background:#fff}</style>
+<iframe id="f"></iframe>
+<script>
+// 確認用: tools/shot.html?ページURL|幅|高さ|要素id  (iframeで幅を固定し、要素の位置から撮る)
+var p = decodeURIComponent(location.search.slice(1)).split("|"), f = document.getElementById("f");
+f.width = p[1]; f.height = p[2]; f.src = p[0];
+f.onload = function(){ setTimeout(function(){ var el = p[3] && f.contentDocument.getElementById(p[3]); if (el) f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY); }, 800); };
+</script>
